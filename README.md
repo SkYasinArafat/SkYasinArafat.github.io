@@ -30,7 +30,7 @@ The Google Scholar, ResearchGate and LinkedIn links appear in the hero, the Prof
 
 ### Hero photo
 
-The hero image currently loads from his LinkedIn profile picture URL (the `<img src>` inside `<figure class="hero__photo">`). That works, but the file lives on LinkedIn, not in this repository.
+The hero image loads from his LinkedIn profile picture URL (the `<img src>` inside `<figure class="hero__photo">`). That works, but the file lives on LinkedIn, not in this repository.
 
 To make the photo local and independent:
 
