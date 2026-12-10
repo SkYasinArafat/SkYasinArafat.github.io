@@ -26,4 +26,4 @@ Ranking first for a name is not guaranteed. Google decides the order. A personal
 
 ## To update later
 
-The Google Scholar, ResearchGate and LinkedIn links appear in the hero, the Profiles section and the Contact section of `index.html`. To change them, edit all three places, plus the `sameAs` list in the structured data near the top of the file. The `SYA` monogram is CSS only. If you want a photo instead, replace the `.hero__monogram` element with an `<img>` tag and add the image file.
+The Google Scholar, ResearchGate and LinkedIn links appear in the hero, the Profiles section and the Contact section of `index.html`. To change them, edit all three places, plus the `sameAs` list in the structured data near the top of the file. The hero photo is `photo.jpg` (200×200, square crop). To change it, replace that file with a square image of the same name, and update the `width` and `height` values in the `<img>` tag in `index.html` if the new image has a different size.
