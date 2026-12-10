@@ -26,4 +26,6 @@ Ranking first for a name is not guaranteed. Google decides the order. A personal
 
 ## To update later
 
-The Google Scholar, ResearchGate and LinkedIn links appear in the hero, the Profiles section and the Contact section of `index.html`. To change them, edit all three places, plus the `sameAs` list in the structured data near the top of the file. The hero photo is `photo.jpg` (200×200, square crop). To change it, replace that file with a square image of the same name, and update the `width` and `height` values in the `<img>` tag in `index.html` if the new image has a different size.
+The Google Scholar, ResearchGate and LinkedIn links appear in the hero, the Profiles section and the Contact section of `index.html`. To change them, edit all three places, plus the `sameAs` list in the structured data near the top of the file.
+
+The hero photo is `photo.svg`: a small SVG wrapper around a 200×200 square JPEG crop, so the repository holds only text files. To change the photo, rebuild that wrapper from a new square JPEG and keep the file name, or add a real `.jpg` file and point the `<img>` tag in `index.html` at it.
