@@ -28,4 +28,12 @@ Ranking first for a name is not guaranteed. Google decides the order. A personal
 
 The Google Scholar, ResearchGate and LinkedIn links appear in the hero, the Profiles section and the Contact section of `index.html`. To change them, edit all three places, plus the `sameAs` list in the structured data near the top of the file.
 
-The hero photo is `photo.svg`: a small SVG wrapper around a 200×200 square JPEG crop, so the repository holds only text files. To change the photo, rebuild that wrapper from a new square JPEG and keep the file name, or add a real `.jpg` file and point the `<img>` tag in `index.html` at it.
+### Hero photo
+
+The hero image currently loads from his LinkedIn profile picture URL (the `<img src>` inside `<figure class="hero__photo">`). That works, but the file lives on LinkedIn, not in this repository.
+
+To make the photo local and independent:
+
+1. Save the photo as `photo.jpg` in the repository root (drag and drop on the GitHub page works).
+2. Change the `src` of that `<img>` to `photo.jpg`, and remove the long LinkedIn URL.
+3. Update the `og:image` meta tag and the `image` field in the structured data the same way.
