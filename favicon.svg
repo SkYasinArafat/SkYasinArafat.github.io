@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Turbine blade">
+  <rect width="32" height="32" rx="6" fill="#1b252d"/>
+  <g fill="#c97a3d">
+    <path d="M15.4 12.1c3-3.9 7.5-5.5 12.6-5.7-1.6 5-6.6 8.5-11.8 9.5z"/>
+    <path d="M15.4 12.1c3-3.9 7.5-5.5 12.6-5.7-1.6 5-6.6 8.5-11.8 9.5z" transform="rotate(120 16 16)"/>
+    <path d="M15.4 12.1c3-3.9 7.5-5.5 12.6-5.7-1.6 5-6.6 8.5-11.8 9.5z" transform="rotate(240 16 16)"/>
+  </g>
+  <circle cx="16" cy="16" r="4.2" fill="#e9e3d8"/>
+  <circle cx="16" cy="16" r="1.7" fill="#1b252d"/>
+</svg>
