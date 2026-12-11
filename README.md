@@ -16,7 +16,7 @@ The page has a title, description, canonical link, Person structured data and pr
 
 To help the page rank for "Sk. Yasin Arafat":
 
-1. Open [Google Search Console](https://search.google.com/search-console), add the property `https://skyasinarafat.github.io/` and verify it. The easiest way is the HTML tag method: copy the tag Google gives you into the `<head>` of `index.html`, commit, then click verify.
+1. Open [Google Search Console](https://search.google.com/search-console), add the **URL prefix** property `https://skyasinarafat.github.io/` and verify it. The DNS method does not work here, because GitHub owns the `github.io` domain. Use the HTML file method: `googleb893cc5a9d4b13fe.html` is already in the repository root, so just click **Verify**. Keep that file in the repository.
 2. In Search Console, open **Sitemaps** and submit `sitemap.xml`.
 3. In Search Console, use **URL Inspection** on `https://skyasinarafat.github.io/` and click **Request indexing**.
 4. Add the site URL to his Google Scholar, ResearchGate and LinkedIn profiles. Links from those pages help Google connect the name to this page.
@@ -28,12 +28,4 @@ Ranking first for a name is not guaranteed. Google decides the order. A personal
 
 The Google Scholar, ResearchGate and LinkedIn links appear in the hero, the Profiles section and the Contact section of `index.html`. To change them, edit all three places, plus the `sameAs` list in the structured data near the top of the file.
 
-### Hero photo
-
-The hero image loads from his LinkedIn profile picture URL (the `<img src>` inside `<figure class="hero__photo">`). That works, but the file lives on LinkedIn, not in this repository.
-
-To make the photo local and independent:
-
-1. Save the photo as `photo.jpg` in the repository root (drag and drop on the GitHub page works).
-2. Change the `src` of that `<img>` to `photo.jpg`, and remove the long LinkedIn URL.
-3. Update the `og:image` meta tag and the `image` field in the structured data the same way.
+The hero photo is not stored in this repository. The hero `<img>` points at the LinkedIn profile photo URL. To host the photo here instead, upload a square JPEG named `photo.jpg` to the repository root, then change the `src` in the hero, the `og:image` tag and the `image` field in the structured data to `photo.jpg`.
