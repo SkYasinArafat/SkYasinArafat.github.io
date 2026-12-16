@@ -17,7 +17,7 @@
   <meta property="og:description" content="Mechanical engineer and PhD student in Turbomachinery and Piston Engines at Peter the Great St. Petersburg Polytechnic University. Research in thermal engineering, mechanical systems and energy innovation.">
   <meta property="og:url" content="https://skyasinarafat.github.io/">
   <meta property="og:site_name" content="Sk. Yasin Arafat">
-  <meta property="og:image" content="https://media.licdn.com/dms/image/v2/D4E03AQGFbGrEZCzDeg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1711650281240?e=2147483647&amp;v=beta&amp;t=JBb7xnmbb6-TLj8A4E7I1ONCrG78fZJ0HmGOS15VqU0">
+  <meta property="og:image" content="https://skyasinarafat.github.io/photo.jpg">
   <meta property="profile:first_name" content="Yasin">
   <meta property="profile:last_name" content="Arafat">
   <meta name="twitter:card" content="summary">
@@ -35,7 +35,7 @@
     "mainEntityOfPage": "https://skyasinarafat.github.io/",
     "jobTitle": "PhD Student, Turbomachinery and Piston Engines",
     "description": "Mechanical engineer and PhD student in Turbomachinery and Piston Engines at Peter the Great St. Petersburg Polytechnic University. Research in thermal engineering, mechanical systems and energy innovation.",
-    "image": "https://media.licdn.com/dms/image/v2/D4E03AQGFbGrEZCzDeg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1711650281240?e=2147483647&v=beta&t=JBb7xnmbb6-TLj8A4E7I1ONCrG78fZJ0HmGOS15VqU0",
+    "image": "https://skyasinarafat.github.io/photo.jpg",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Peter the Great St. Petersburg Polytechnic University"
@@ -67,6 +67,37 @@
   </script>
 
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Portrait frame: simple rounded tile, no turbine ring. */
+    .hero__photo {
+      flex: 0 0 auto;
+      width: clamp(7rem, 16vw, 10rem);
+      aspect-ratio: 1;
+      margin: 0;
+      padding: 0;
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: 0 0 0 1px var(--line-strong), 0 12px 24px rgba(43, 58, 69, 0.16);
+    }
+
+    .hero__photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+      filter: none;
+    }
+
+    @media (max-width: 640px) {
+      .hero__photo {
+        width: 6.5rem;
+        padding: 0;
+      }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -115,8 +146,7 @@
           </ul>
         </div>
         <figure class="hero__photo">
-          <!-- Photo is hosted on LinkedIn's CDN. To make it local, save the image as photo.jpg in this repository and change the src to "photo.jpg". -->
-          <img src="https://media.licdn.com/dms/image/v2/D4E03AQGFbGrEZCzDeg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1711650281240?e=2147483647&amp;v=beta&amp;t=JBb7xnmbb6-TLj8A4E7I1ONCrG78fZJ0HmGOS15VqU0" alt="Portrait of Sk. Yasin Arafat" width="200" height="200" referrerpolicy="no-referrer">
+          <img src="photo.jpg" alt="Portrait of Sk. Yasin Arafat" width="200" height="200" fetchpriority="high">
         </figure>
       </div>
     </section>
