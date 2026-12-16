@@ -1,0 +1,327 @@
+/* =========================================================
+   Sk. Yasin Arafat — academic portfolio
+   Sections layer: hero, buttons, portrait, section type.
+   Loaded after styles.css.
+   ========================================================= */
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  padding: clamp(4rem, 9vw, 7rem) 0 clamp(3.5rem, 8vw, 6rem);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--line-strong) 18%,
+    var(--line-strong) 82%,
+    transparent
+  );
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  flex-wrap: wrap;
+}
+
+.hero__text {
+  flex: 1 1 26rem;
+  min-width: 0;
+  animation: rise 0.9s var(--ease) both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.4rem;
+  padding: 0.34rem 0.9rem 0.34rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 5.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  margin-bottom: 0.9rem;
+  color: var(--text);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h1 {
+    background: linear-gradient(
+      135deg,
+      var(--text) 35%,
+      color-mix(in srgb, var(--text) 62%, var(--accent)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.hero__title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  letter-spacing: -0.01em;
+  color: var(--text-soft);
+  margin-bottom: 0.5rem;
+}
+
+.hero__affiliation {
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  margin-bottom: 1.6rem;
+}
+
+.hero__lede {
+  max-width: 34rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+  margin-bottom: 2rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.82rem 1.6rem;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease),
+    background-color 0.25s var(--ease), border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+
+.button--primary {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  box-shadow: 0 6px 18px -8px rgba(19, 23, 27, 0.45);
+}
+
+.button--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(154, 82, 32, 0.55);
+}
+
+.button--ghost {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.button--ghost:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  list-style: none;
+  margin: 1.9rem 0 0;
+  padding: 0;
+  font-size: 0.86rem;
+}
+
+.hero__links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.hero__links a:hover {
+  color: var(--accent-strong);
+  border-bottom-color: var(--accent);
+}
+
+/* Portrait: clean rounded tile with a soft shadow. No turbine ring. */
+.hero__photo {
+  flex: 0 0 auto;
+  width: clamp(8rem, 19vw, 12.5rem);
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 6px;
+  border-radius: 30px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, #ffffff 88%, transparent),
+    color-mix(in srgb, #ffffff 30%, transparent)
+  );
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-lg);
+  animation: rise 0.9s 0.12s var(--ease) both;
+}
+
+.hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero__photo {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14),
+      rgba(255, 255, 255, 0.03)
+    );
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__text,
+  .hero__photo {
+    animation: none;
+  }
+}
+
+/* ---------- Section typography ---------- */
+
+.section {
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  scroll-margin-top: 4.5rem;
+}
+
+.page-section {
+  min-height: 68vh;
+}
+
+.section__title {
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  letter-spacing: -0.032em;
+  line-height: 1.05;
+  margin-bottom: 1.4rem;
+}
+
+h1.section__title {
+  font-size: clamp(2.6rem, 6.5vw, 4rem);
+}
+
+.section__title::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  margin-top: 1.3rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.section__lede {
+  font-size: clamp(1.05rem, 2vw, 1.22rem);
+  line-height: 1.75;
+  color: var(--text-soft);
+  max-width: 44rem;
+  margin-bottom: 2.25rem;
+}
+
+.prose {
+  max-width: 44rem;
+}
+
+.prose p {
+  color: var(--text-soft);
+  line-height: 1.85;
+  margin-bottom: 1.35rem;
+}
+
+.prose p:first-child {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 3rem 0 3.25rem;
+  }
+
+  .hero__inner {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .hero__photo {
+    width: 7.5rem;
+    padding: 4px;
+    border-radius: 22px;
+  }
+
+  .hero__photo img {
+    border-radius: 18px;
+  }
+
+  .section {
+    scroll-margin-top: 5.5rem;
+  }
+}
