@@ -67,37 +67,8 @@
   </script>
 
   <link rel="stylesheet" href="styles.css">
-  <style>
-    /* Portrait frame: simple rounded tile, no turbine ring. */
-    .hero__photo {
-      flex: 0 0 auto;
-      width: clamp(7rem, 16vw, 10rem);
-      aspect-ratio: 1;
-      margin: 0;
-      padding: 0;
-      border-radius: var(--radius);
-      background: var(--card);
-      box-shadow: 0 0 0 1px var(--line-strong), 0 12px 24px rgba(43, 58, 69, 0.16);
-    }
-
-    .hero__photo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 30%;
-      border-radius: var(--radius);
-      border: 1px solid var(--line-strong);
-      filter: none;
-    }
-
-    @media (max-width: 640px) {
-      .hero__photo {
-        width: 6.5rem;
-        padding: 0;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="components.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
