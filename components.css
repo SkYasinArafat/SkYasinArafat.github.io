@@ -232,8 +232,9 @@
 }
 
 .profile-card__cta::after {
-  content: " \2192";
+  content: "\2192";
   display: inline-block;
+  margin-left: 0.35em;
   transition: transform 0.3s var(--ease);
 }
 
