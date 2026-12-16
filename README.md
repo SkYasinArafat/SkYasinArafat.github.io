@@ -1,6 +1,6 @@
 # Sk. Yasin Arafat — academic portfolio
 
-A static personal website: plain HTML pages, one CSS file and a small JavaScript file. There is no build step. Each section is its own page: `index.html` (home), `about.html`, `research.html`, `education.html`, `courses.html`, `experience.html`, `profiles.html` and `contact.html`. Live at https://skyasinarafat.github.io/
+A static personal website: plain HTML pages, three CSS files (`styles.css` for base and header, `sections.css` for the hero and section type, `components.css` for cards, timeline, profiles and contact) and a small JavaScript file. There is no build step. Each section is its own page: `index.html` (home), `about.html`, `research.html`, `education.html`, `courses.html`, `experience.html`, `profiles.html` and `contact.html`. Live at https://skyasinarafat.github.io/
 
 ## Publish on GitHub Pages
 
@@ -30,4 +30,4 @@ The Google Scholar, ResearchGate and LinkedIn links appear in the hero of `index
 
 The navigation menu is copied into every page. If you rename or add a page, change the menu in all eight files, add the page to `sitemap.xml`, and set `aria-current="page"` on its own menu link.
 
-The hero photo is not stored in this repository. The hero `<img>` points at the LinkedIn profile photo URL. To host the photo here instead, upload a square JPEG named `photo.jpg` to the repository root, then change the `src` in the hero, the `og:image` tag and the `image` field in the structured data to `photo.jpg`.
+The hero photo is stored in this repository as `photo.jpg` (200 x 200 px). To change it, replace `photo.jpg` with a new square JPEG. The hero `<img>`, the `og:image` tag and the `image` field in the structured data all point to `photo.jpg`. The IBM badge on the Courses page is `badge-ibm-data-analytics-essentials.png`.
