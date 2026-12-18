@@ -1,6 +1,6 @@
 # Sk. Yasin Arafat — academic portfolio
 
-A static personal website: plain HTML pages, four CSS files (`styles.css` for base and header, `sections.css` for the hero and section type, `components.css` for cards, timeline, profiles and contact, and `blog.css` for the blog) and a small JavaScript file. There is no build step. Each section is its own page: `index.html` (home, with milestones and a blog preview), `about.html`, `research.html`, `education.html`, `courses.html`, `experience.html`, `profiles.html`, `contact.html` and `blog.html` (blog index). Blog posts are root-level pages that start with `blog-`; the sample post is `blog-cfd-pipe-expansion.html`. Live at https://skyasinarafat.github.io/
+A static personal website: plain HTML pages, four CSS files (`styles.css` for base and header, `sections.css` for the hero and section type, `components.css` for cards, timeline, profiles and contact, and `blog.css` for the blog) and a small JavaScript file. There is no build step. Each section is its own page: `index.html` (home, with milestones and a blog preview), `about.html`, `research.html`, `education.html`, `courses.html`, `experience.html`, `profiles.html`, `contact.html` and `blog.html` (blog index). Blog posts are root-level pages that start with `blog-`; the first post is `blog-cfd-axial-compressor.html`. Live at https://skyasinarafat.github.io/
 
 ## Publish on GitHub Pages
 
@@ -30,6 +30,6 @@ The Google Scholar, ResearchGate and LinkedIn links appear in the hero of `index
 
 The navigation menu is copied into every page. If you rename or add a page, change the menu in all ten pages, add the page to `sitemap.xml`, and set `aria-current="page"` on its own menu link.
 
-To add a blog post: copy `blog-cfd-pipe-expansion.html`, rename it with the `blog-` prefix, replace the text and figures, then add a post card to `blog.html` and the new URL to `sitemap.xml`. Figures go in the repository root (`.svg`, `.jpg` or `.webp`). Mark unpublished results as preliminary. The sample figure is `blog-sample-cfd.svg`.
+To add a blog post: copy `blog-cfd-axial-compressor.html`, rename it with the `blog-` prefix, replace the text and figures, then add a post card to `blog.html` and the new URL to `sitemap.xml`. Figures go in the repository root (`.webp`, `.jpg` or `.svg`). Mark unpublished results as preliminary. The first post uses `blog-cfd-convergence.webp`, `blog-cfd-rel-velocity.webp` and `blog-cfd-abs-velocity.webp`.
 
 The hero photo is stored in this repository as `photo.jpg` (200 x 200 px). To change it, replace `photo.jpg` with a new square JPEG. The hero `<img>`, the `og:image` tag and the `image` field in the structured data all point to `photo.jpg`. The IBM badge on the Courses page is `badge-ibm-data-analytics-essentials.png`.
