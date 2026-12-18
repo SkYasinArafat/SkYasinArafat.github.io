@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesh size and pressure drop in a sudden pipe expansion — Blog — Sk. Yasin Arafat</title>
+<meta name="description" content="Sample CFD note by Sk. Yasin Arafat: how mesh size changes the predicted pressure drop in a sudden pipe expansion. Layout preview with placeholder data.">
+<meta name="author" content="Sk. Yasin Arafat">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://skyasinarafat.github.io/blog-cfd-pipe-expansion.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mesh size and pressure drop in a sudden pipe expansion">
+<meta property="og:description" content="Sample CFD note: how mesh size changes the predicted pressure drop in a sudden pipe expansion.">
+<meta property="og:url" content="https://skyasinarafat.github.io/blog-cfd-pipe-expansion.html">
+<meta property="og:site_name" content="Sk. Yasin Arafat">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__name" href="index.html">Sk. Yasin Arafat</a>
+    <ul class="nav__list">
+      <li><a class="nav__link" href="about.html">About</a></li>
+      <li><a class="nav__link" href="research.html">Research</a></li>
+      <li><a class="nav__link" href="blog.html" aria-current="page">Blog</a></li>
+      <li><a class="nav__link" href="education.html">Education</a></li>
+      <li><a class="nav__link" href="courses.html">Courses</a></li>
+      <li><a class="nav__link" href="experience.html">Experience</a></li>
+      <li><a class="nav__link" href="profiles.html">Profiles</a></li>
+      <li><a class="nav__link" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="section page-section" aria-labelledby="post-title">
+    <div class="wrap">
+      <article class="post">
+        <p class="post__meta">
+          <span>December 2026 &middot; CFD note</span>
+          <span class="post__status">Sample &middot; placeholder data</span>
+        </p>
+        <h1 class="section__title" id="post-title">Mesh size and pressure drop in a sudden pipe expansion</h1>
+        <p class="post__lede">Does the mesh change the answer? In this sample note I compare three mesh sizes for flow through a sudden expansion. All numbers and the figure on this page are placeholders that show the layout of a real post.</p>
+
+        <h2>The question</h2>
+        <p>A coarse mesh runs fast. A fine mesh costs more time. The useful question is simple: at what mesh size does the predicted pressure drop stop changing? This note would show that comparison for one geometry and one set of boundary conditions.</p>
+
+        <h2>Setup</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Geometry</th><td>Sudden expansion, area ratio 4:1 (sample)</td></tr>
+            <tr><th scope="row">Working fluid</th><td>Air at 20 &deg;C, incompressible (sample)</td></tr>
+            <tr><th scope="row">Inlet condition</th><td>Uniform velocity, 10 m/s (sample)</td></tr>
+            <tr><th scope="row">Outlet</th><td>Static pressure, 0 Pa gauge (sample)</td></tr>
+            <tr><th scope="row">Turbulence model</th><td>k&ndash;&omega; SST (sample)</td></tr>
+            <tr><th scope="row">Mesh sizes</th><td>0.4 M, 1.1 M, 2.6 M cells (sample)</td></tr>
+            <tr><th scope="row">Mesh study</th><td>Pressure drop from inlet to outlet (sample)</td></tr>
+          </tbody>
+        </table>
+
+        <h2>The result</h2>
+        <figure>
+          <img src="blog-sample-cfd.svg" alt="Sample CFD contour of velocity magnitude in a sudden pipe expansion. Warm colours mark the faster central jet and cool colours mark slow recirculation near the step. The values are placeholders." width="1200" height="640" loading="lazy">
+          <figcaption>Sample figure: velocity magnitude in the expansion. Colour bar in m/s. Placeholder image for layout preview, not real CFD data.</figcaption>
+        </figure>
+        <p>In a real post this paragraph would give the main finding in one or two sentences: the change in pressure drop between the medium and fine mesh, and the mesh size chosen for the rest of the study.</p>
+
+        <h2>What it means, and what it does not</h2>
+        <ul>
+          <li>The result applies to one geometry and one flow condition.</li>
+          <li>A mesh study shows numerical error, not agreement with experiment.</li>
+          <li>The values here are placeholders and must not be cited.</li>
+        </ul>
+
+        <h2>Next step</h2>
+        <p>The next note would compare the same setup with a second turbulence model, then check the trend against published data.</p>
+
+        <p class="post__back"><a href="blog.html">&larr; Back to the blog</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>&copy; <span id="year">2026</span> Sk. Yasin Arafat</p>
+    <p class="site-footer__top"><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
