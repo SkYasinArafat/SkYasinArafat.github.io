@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First look at an axial compressor stage in CFD — Blog — Sk. Yasin Arafat</title>
+  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: convergence history and velocity fields from a single-stage axial compressor model.">
+  <meta name="author" content="Sk. Yasin Arafat">
+  <meta name="theme-color" content="#f7f8fa">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://skyasinarafat.github.io/blog-cfd-axial-compressor.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="First look at an axial compressor stage in CFD">
+  <meta property="og:description" content="Preliminary CFD note: convergence history and velocity fields from a single-stage axial compressor model.">
+  <meta property="og:url" content="https://skyasinarafat.github.io/blog-cfd-axial-compressor.html">
+  <meta property="og:site_name" content="Sk. Yasin Arafat">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__name" href="index.html">Sk. Yasin Arafat</a>
+      <ul class="nav__list">
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="research.html">Research</a></li>
+        <li><a class="nav__link" href="blog.html" aria-current="page">Blog</a></li>
+        <li><a class="nav__link" href="education.html">Education</a></li>
+        <li><a class="nav__link" href="courses.html">Courses</a></li>
+        <li><a class="nav__link" href="experience.html">Experience</a></li>
+        <li><a class="nav__link" href="profiles.html">Profiles</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section page-section" aria-labelledby="post-title">
+      <div class="wrap">
+        <article class="post">
+          <p class="post__meta">
+            <span>December 2026 &middot; CFD note</span>
+            <span class="post__status">Preliminary &middot; not peer-reviewed</span>
+          </p>
+          <h1 class="section__title" id="post-title">First look at an axial compressor stage in CFD</h1>
+          <p class="post__lede">
+            This is my first note from a CFD study of a single-stage axial
+            compressor model. I show the convergence history and two velocity
+            fields from my own post-processing. The work is preliminary and
+            not yet peer-reviewed.
+          </p>
+
+          <h2>The model</h2>
+          <p>
+            The geometry is a single-stage axial compressor model. The blade
+            rows are built from sections at the hub, at 58% span and at the
+            shroud. The blade angle changes from the hub to the shroud, and
+            the blade is thickest at mid-chord in all three sections.
+          </p>
+
+          <h2>Convergence</h2>
+          <figure>
+            <img src="blog-cfd-convergence.webp" alt="Line plot of mass flow in kg/s against iteration number. The blue curve starts near 3.97 kg/s, peaks near 4.57 kg/s around iteration 60, and settles near 4.31 kg/s after about 400 iterations. A red curve on the right axis falls to zero." width="500" height="652" loading="lazy">
+            <figcaption>
+              Mass flow against iteration number. The blue curve uses the left
+              axis (kg/s). The red curve uses the right axis and falls to zero
+              as the run settles.
+            </figcaption>
+          </figure>
+          <p>
+            The mass flow starts near 3.97 kg/s and swings up to about
+            4.57 kg/s near iteration 60. It then oscillates with a smaller
+            range and settles. From about iteration 400 the curve is almost
+            flat at about 4.31 kg/s.
+          </p>
+
+          <h2>Velocity field</h2>
+          <figure>
+            <img src="blog-cfd-rel-velocity.webp" alt="Three-dimensional view of the blade row with a cut plane coloured by relative velocity magnitude. Most of the passage is green, which is about 250 m/s on a scale from 0 to 510 m/s." width="400" height="484" loading="lazy">
+            <figcaption>
+              Relative velocity magnitude on a cut through the blade row
+              (K = 27/73). Colour bar from 0 to about 510 m/s.
+            </figcaption>
+          </figure>
+          <p>
+            Most of the visible passage is green, which is about 250 m/s on
+            the colour bar. The scale runs from 0 to about 510 m/s.
+          </p>
+          <figure>
+            <img src="blog-cfd-abs-velocity.webp" alt="Meridional slice coloured by absolute velocity magnitude. Most of the flow is green, about 165 m/s, with a slower cyan band along the slanted wall. Colour bar from 0 to about 330 m/s." width="440" height="537" loading="lazy">
+            <figcaption>
+              Absolute velocity magnitude on a meridional slice (K = 45/73,
+              interpolated grid). Colour bar from 0 to about 330 m/s.
+            </figcaption>
+          </figure>
+          <p>
+            Most of the flow is green, about 165 m/s. A slower band in cyan,
+            about 100 to 120 m/s, lies along the slanted wall. The scale runs
+            from 0 to about 330 m/s.
+          </p>
+
+          <h2>What it means, and what it does not</h2>
+          <ul>
+            <li>The result is preliminary and not peer-reviewed.</li>
+            <li>It covers one geometry and one operating point.</li>
+            <li>There is no mesh study and no comparison with experiment yet.</li>
+            <li>The values above are read from the plots and are approximate.</li>
+            <li>The full boundary conditions and solver settings will come in a later note.</li>
+          </ul>
+
+          <h2>Next step</h2>
+          <p>
+            Next I will add the boundary conditions, run a mesh study, and
+            compare the velocity field with design data.
+          </p>
+
+          <p class="post__back"><a href="blog.html">&larr; Back to the blog</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Sk. Yasin Arafat</p>
+      <p class="site-footer__top"><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
