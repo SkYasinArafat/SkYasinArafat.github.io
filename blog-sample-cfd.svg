@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
+  <title id="t">Sample CFD contour: velocity magnitude in a sudden pipe expansion</title>
+  <desc id="d">Illustrative contour plot. Cool colours mark slow flow near the walls and warm colours mark the faster central jet. Values are placeholders.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1014"/>
+      <stop offset="1" stop-color="#11161c"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#16324a"/>
+      <stop offset="0.35" stop-color="#2b7f8e"/>
+      <stop offset="0.65" stop-color="#d98b4a"/>
+      <stop offset="1" stop-color="#f6ddb0"/>
+    </linearGradient>
+    <radialGradient id="jet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f6ddb0" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#e29a58" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="#c96a34" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#9a5220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="slow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2b7f8e" stop-opacity="0.75"/>
+      <stop offset="0.6" stop-color="#1d4f6b" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#16324a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fast" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f6ddb0" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#e29a58" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#e29a58" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <clipPath id="flow">
+      <path d="M90 232 H360 V122 H1020 V518 H360 V408 H90 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="640" rx="18" fill="url(#bg)"/>
+
+  <!-- Flow domain -->
+  <g clip-path="url(#flow)">
+    <rect x="80" y="110" width="950" height="420" fill="#122330"/>
+    <g filter="url(#blur)">
+      <ellipse cx="520" cy="272" rx="250" ry="70" fill="url(#slow)"/>
+      <ellipse cx="520" cy="368" rx="250" ry="70" fill="url(#slow)"/>
+      <ellipse cx="320" cy="320" rx="160" ry="42" fill="url(#slow)"/>
+      <ellipse cx="480" cy="320" rx="300" ry="46" fill="url(#jet)"/>
+      <ellipse cx="760" cy="320" rx="300" ry="64" fill="url(#fast)"/>
+      <ellipse cx="930" cy="300" rx="170" ry="58" fill="url(#slow)"/>
+      <ellipse cx="930" cy="340" rx="170" ry="58" fill="url(#slow)"/>
+      <ellipse cx="640" cy="318" rx="140" ry="26" fill="#fbe8c4" opacity="0.75"/>
+    </g>
+    <!-- Streamlines -->
+    <g fill="none" stroke="#f1e6d4" stroke-width="1.6" stroke-opacity="0.34">
+      <path d="M90 250 H340 C410 250 430 205 520 196 C650 186 820 190 1020 186"/>
+      <path d="M90 275 H340 C410 275 440 240 540 228 C680 212 840 214 1020 224"/>
+      <path d="M90 300 H340 C430 300 460 288 560 284 C700 278 850 280 1020 282"/>
+      <path d="M90 320 H360 C470 320 520 320 620 320 C760 320 880 320 1020 320"/>
+      <path d="M90 340 H340 C430 340 460 352 560 356 C700 362 850 360 1020 358"/>
+      <path d="M90 365 H340 C410 365 440 400 540 412 C680 428 840 426 1020 416"/>
+      <path d="M90 390 H340 C410 390 430 435 520 444 C650 454 820 450 1020 454"/>
+      <path d="M400 176 C470 150 530 142 600 140"/>
+      <path d="M400 464 C470 490 530 498 600 500"/>
+    </g>
+    <!-- Walls -->
+    <path d="M90 232 H360 V122 H1020 M90 408 H360 V518 H1020" fill="none" stroke="#e7b184" stroke-width="2" stroke-opacity="0.85"/>
+  </g>
+
+  <!-- Inlet arrow -->
+  <g stroke="#e7b184" stroke-width="2" fill="none" opacity="0.9">
+    <path d="M44 320 H80"/><path d="M70 312 L82 320 L70 328"/>
+  </g>
+  <text x="46" y="300" fill="#c5cdd5" font-family="Helvetica, Arial, sans-serif" font-size="14">Inlet</text>
+
+  <!-- Colour bar -->
+  <rect x="1052" y="122" width="26" height="396" rx="6" fill="url(#bar)" stroke="#2a3238"/>
+  <g fill="#98a2ac" font-family="Helvetica, Arial, sans-serif" font-size="15">
+    <text x="1092" y="132">40</text>
+    <text x="1092" y="232">30</text>
+    <text x="1092" y="332">20</text>
+    <text x="1092" y="432">10</text>
+    <text x="1092" y="524">0</text>
+  </g>
+  <text x="1052" y="106" fill="#c5cdd5" font-family="Helvetica, Arial, sans-serif" font-size="14">Velocity</text>
+  <text x="1052" y="552" fill="#98a2ac" font-family="Helvetica, Arial, sans-serif" font-size="14">m/s (sample)</text>
+
+  <!-- Titles -->
+  <text x="90" y="58" fill="#f1f3f5" font-family="Georgia, 'Times New Roman', serif" font-size="27">Velocity magnitude in a sudden expansion</text>
+  <text x="90" y="86" fill="#98a2ac" font-family="Helvetica, Arial, sans-serif" font-size="15">Sample figure &#183; placeholder values, not real CFD data</text>
+
+  <path d="M90 578 H1020" stroke="#2a3238"/>
+  <text x="90" y="606" fill="#98a2ac" font-family="Helvetica, Arial, sans-serif" font-size="15">Flow left to right. Warm colours show the faster central jet; cool colours show slow recirculation near the step.</text>
+</svg>
