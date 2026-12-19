@@ -8,7 +8,8 @@
 
 .section--tinted {
   background:
-    radial-gradient(70% 55% at 100% 0%, var(--glow), transparent 62%),
+    radial-gradient(60% 60% at 100% 0%, var(--glow), transparent 62%),
+    radial-gradient(44% 50% at 0% 100%, var(--glow-2), transparent 60%),
     var(--bg-tint);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -44,16 +45,21 @@
   position: absolute;
   top: 0;
   left: 1.75rem;
-  width: 2.25rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
+  width: 2.75rem;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.4s var(--ease);
 }
 
 .card:hover {
   transform: translateY(-5px);
-  border-color: var(--line-strong);
+  border-color: var(--accent);
   box-shadow: var(--shadow-lg);
+}
+
+.card:hover::before {
+  width: calc(100% - 3.5rem);
 }
 
 .card__title {
@@ -71,15 +77,15 @@
 
 .note {
   margin: 2rem 0 0;
-  padding: 1rem 1.3rem;
+  padding: 1.05rem 1.35rem;
   max-width: 44rem;
-  background: var(--card);
+  background: linear-gradient(90deg, var(--accent-2-soft), var(--card) 32%);
   border: 1px solid var(--line);
-  border-left: 2px solid var(--accent);
+  border-left: 3px solid var(--accent-2);
   border-radius: var(--radius-sm);
   font-size: 0.92rem;
   line-height: 1.7;
-  color: var(--text-muted);
+  color: var(--text-soft);
 }
 
 /* ---------- Timeline ---------- */
@@ -98,12 +104,13 @@
   left: -1px;
   top: 0.9rem;
   bottom: 0.9rem;
-  width: 1px;
+  width: 2px;
   background: linear-gradient(
     180deg,
     var(--accent) 0,
-    var(--line-strong) 18%,
-    var(--line-strong) 82%,
+    var(--accent-2) 22%,
+    var(--line-strong) 46%,
+    var(--line-strong) 84%,
     transparent
   );
 }
@@ -120,25 +127,25 @@
 .timeline__item::before {
   content: "";
   position: absolute;
-  left: -2.75rem;
-  top: 0.55rem;
-  width: 0.6rem;
-  height: 0.6rem;
+  left: -2.79rem;
+  top: 0.5rem;
+  width: 0.7rem;
+  height: 0.7rem;
   background: var(--bg);
   border: 2px solid var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--glow);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent-soft);
 }
 
 .section--tinted .timeline__item::before {
   background: var(--bg-tint);
-  box-shadow: 0 0 0 4px var(--bg-tint), 0 0 14px var(--glow);
+  box-shadow: 0 0 0 4px var(--bg-tint), 0 0 0 6px var(--accent-soft);
 }
 
 .timeline__period {
   margin: 0 0 0.35rem;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-strong);
@@ -182,11 +189,12 @@
 }
 
 .profile-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   height: 100%;
-  padding: 1.75rem 1.75rem 1.55rem;
+  padding: 1.9rem 1.75rem 1.55rem;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -195,15 +203,32 @@
   box-shadow: var(--shadow-sm);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+  overflow: hidden;
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease),
     border-color 0.4s var(--ease);
 }
 
+.profile-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.75rem;
+  width: 2.75rem;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.4s var(--ease);
+}
+
 .profile-card:hover {
-  border-color: var(--line-strong);
+  border-color: var(--accent);
   color: var(--text);
   transform: translateY(-5px);
   box-shadow: var(--shadow-lg);
+}
+
+.profile-card:hover::before {
+  width: calc(100% - 3.5rem);
 }
 
 .profile-card:focus-visible {
@@ -225,7 +250,7 @@
 .profile-card__cta {
   margin-top: 1rem;
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-strong);
@@ -275,14 +300,22 @@
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease),
-    border-color 0.25s var(--ease), color 0.25s var(--ease);
+    border-color 0.25s var(--ease), color 0.25s var(--ease),
+    background-color 0.25s var(--ease);
 }
 
 .contact__links a:hover {
-  color: var(--accent-strong);
+  color: #fff;
+  background: var(--accent);
   border-color: var(--accent);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-color-scheme: dark) {
+  .contact__links a:hover {
+    color: #06101f;
+  }
 }
 
 .contact__place {
@@ -303,8 +336,8 @@
   }
 
   .timeline__item::before {
-    left: -2.25rem;
-    top: 0.5rem;
+    left: -2.29rem;
+    top: 0.45rem;
   }
 
   .timeline__degree {
@@ -320,7 +353,11 @@
   }
 
   .profile-card {
-    padding: 1.5rem 1.4rem 1.35rem;
+    padding: 1.65rem 1.4rem 1.35rem;
+  }
+
+  .profile-card::before {
+    left: 1.4rem;
   }
 }
 
