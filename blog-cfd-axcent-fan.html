@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside an axial fan rotor: a full 3D CFD run in AxCent — Blog — Sk. Yasin Arafat</title>
+  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a full 3D AxCent (Concepts NREC) run of the built-in fan_axial_simple example, with convergence history, flow fields and a spanwise animation.">
+  <meta name="author" content="Sk. Yasin Arafat">
+  <meta name="theme-color" content="#f7f8fa">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://skyasinarafat.github.io/blog-cfd-axcent-fan.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Inside an axial fan rotor: a full 3D CFD run in AxCent">
+  <meta property="og:description" content="Preliminary CFD note: convergence history, flow fields and a spanwise animation from a full 3D AxCent run of the built-in fan_axial_simple example.">
+  <meta property="og:url" content="https://skyasinarafat.github.io/blog-cfd-axcent-fan.html">
+  <meta property="og:site_name" content="Sk. Yasin Arafat">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__name" href="index.html">Sk. Yasin Arafat</a>
+      <ul class="nav__list">
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="research.html">Research</a></li>
+        <li><a class="nav__link" href="blog.html" aria-current="page">Blog</a></li>
+        <li><a class="nav__link" href="education.html">Education</a></li>
+        <li><a class="nav__link" href="courses.html">Courses</a></li>
+        <li><a class="nav__link" href="experience.html">Experience</a></li>
+        <li><a class="nav__link" href="profiles.html">Profiles</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section page-section" aria-labelledby="post-title">
+      <div class="wrap">
+        <article class="post">
+          <p class="post__meta">
+            <span>December 2026 &middot; CFD note</span>
+            <span class="post__status">Preliminary &middot; not peer-reviewed</span>
+          </p>
+          <h1 class="section__title" id="post-title">Inside an axial fan rotor: a full 3D CFD run in AxCent</h1>
+          <p class="post__lede">
+            I ran the built-in AxCent example <em>fan_axial_simple.DES</em> with
+            the Concepts NREC flow solver. After 400 iterations the residual
+            fell by about four orders of magnitude. Below are the convergence
+            history, the flow fields and an animated sweep through the blade
+            span. The work is preliminary and not yet peer-reviewed.
+          </p>
+
+          <h2>The case</h2>
+          <p>
+            AxCent is turbomachinery design software from Concepts NREC. It
+            ships with a folder of example designs. I picked
+            <em>fan_axial_simple.DES</em>, a small axial fan with four rotor
+            blades. I set the solver to Multi-block, started the run from
+            AxCent's Python interface, and let it finish.
+          </p>
+          <table>
+            <tbody>
+              <tr><th scope="row">Software</th><td>AxCent 8.9.12.0 (Concepts NREC)</td></tr>
+              <tr><th scope="row">Example file</th><td>fan_axial_simple.DES</td></tr>
+              <tr><th scope="row">Machine</th><td>One axial fan rotor, 4 blades</td></tr>
+              <tr><th scope="row">Speed</th><td>1700 rpm (178.02 rad/s)</td></tr>
+              <tr><th scope="row">Solver</th><td>Multi-block, full 3D, compressible</td></tr>
+              <tr><th scope="row">Turbulence model</th><td>Spalart&ndash;Allmaras (1 equation)</td></tr>
+              <tr><th scope="row">Fluid</th><td>Air (semi-perfect gas)</td></tr>
+              <tr><th scope="row">Grid</th><td>25 &times; 101 &times; 25 nodes</td></tr>
+              <tr><th scope="row">Iterations</th><td>400</td></tr>
+              <tr><th scope="row">Run time</th><td>About 2.5 minutes on one process</td></tr>
+              <tr><th scope="row">Boundary conditions</th><td>Pressure boundaries near 100 kPa: inlet total pressure about 100.0 kPa, exit static pressure about 100.01 kPa</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Convergence</h2>
+          <figure>
+            <img src="blog-cfd-fan-convergence.webp" alt="Two line plots against iteration number from 0 to 400. Top: RMS residual on a log scale, falling from 5.1×10 to the power of minus 3 to 4.6×10 to the power of minus 7, with one upward jump near iteration 20. Bottom: mass flow in kg/s, starting near 0.307, dipping to about 0.260 near iteration 120, and rising to settle at 0.274." width="1191" height="889" loading="lazy">
+            <figcaption>
+              Top: RMS residual on a log scale. Bottom: mass flow in kg/s.
+              Both curves come from AxCent's <em>history.txt</em> for the
+              400-iteration run.
+            </figcaption>
+          </figure>
+          <p>
+            The top curve is the RMS residual on a log scale. It falls from
+            5.1&times;10<sup>&minus;3</sup> at the first step to
+            4.6&times;10<sup>&minus;7</sup> at iteration 400, about four
+            orders of magnitude. It has one upward jump near iteration 20, then
+            it keeps falling.
+          </p>
+          <p>
+            The bottom curve is the mass flow. It starts near 0.307 kg/s, dips
+            to about 0.260 kg/s near iteration 120, and then rises to
+            0.274 kg/s. From about iteration 350 it is almost flat. The
+            spanwise profile table at exit gives 0.2742 kg/s.
+          </p>
+
+          <h2>Flow through the rotor</h2>
+          <figure>
+            <img src="blog-cfd-fan-meridional.webp" alt="Two meridional contour plots of the fan passage: radius in metres against axial position in metres. The hub is the lower curve and the shroud is the top edge. Dashed vertical lines mark the blade leading edge near 0.114 m and trailing edge near 0.165 m. Left: relative Mach number, highest near the shroud at inlet, about 0.06. Right: static pressure, near 99.99 kPa at inlet and rising to about 100.01 kPa behind the rotor." width="1742" height="656" loading="lazy">
+            <figcaption>
+              Meridional cuts, averaged across the blade pitch. The hub is the
+              lower curve and the shroud is the top edge. Dashed lines mark the
+              blade leading edge (z &asymp; 0.114 m) and trailing edge
+              (z &asymp; 0.165 m).
+            </figcaption>
+          </figure>
+          <p>
+            Each plot is a side view of the annulus: radius r against axial
+            position z, averaged across the blade pitch. On the left, the
+            relative Mach number is highest near the shroud at inlet, about
+            0.06, and lower near the hub. On the right, the static pressure
+            starts near 99.99 kPa, dips slightly at the blade leading edge, and
+            rises through the rotor to about 100.01 kPa. A small wake pattern
+            follows the trailing edge.
+          </p>
+
+          <h2>Blade-to-blade at 50% span</h2>
+          <figure>
+            <img src="blog-cfd-fan-blade2blade.webp" alt="Two maps of the blade passage at 50% span, unwrapped circumferentially. The passage is repeated three times along the vertical axis to show periodic symmetry. Left: static pressure, rising through the rotor from about 99.9 kPa to about 100.2 kPa. Right: relative Mach number, with bright regions up to about 0.05 and a dark low-speed band along each blade." width="1756" height="730" loading="lazy">
+            <figcaption>
+              The 50% span surface, cut and unrolled. The horizontal axis is
+              axial position z. The vertical axis is the tangential angle
+              &theta;; one blade pitch is &pi;/2 rad. The passage is repeated
+              three times to show the periodic pattern.
+            </figcaption>
+          </figure>
+          <p>
+            Here the surface at half span is cut and unrolled. One blade pitch
+            is &pi;/2 rad because the rotor has four blades. In both plots the
+            two dashed vertical lines are the leading and trailing edges.
+          </p>
+          <p>
+            On the left, the static pressure changes through the rotor and
+            forms a repeating pattern in each passage. On the right, the
+            relative Mach number is highest in the open part of each passage,
+            about 0.05, and lowest in a narrow band along the blade and its
+            wake, below 0.02.
+          </p>
+
+          <h2>Animation: from hub to shroud</h2>
+          <figure>
+            <img src="blog-cfd-fan-span-sweep.gif" alt="Animated GIF that steps through 22 blade-to-blade planes of static pressure from near the hub to near the shroud. The colour scale is fixed across all frames, and a title shows the span percentage in each frame." width="1090" height="550" loading="lazy">
+            <figcaption>
+              Static pressure on 22 blade-to-blade planes, from 2% span near the
+              hub to 97% span near the shroud. The colour scale is the same in
+              every frame.
+            </figcaption>
+          </figure>
+          <p>
+            The animation steps through the blade passages from the hub to the
+            shroud. The colour scale is fixed, so the colours can be compared
+            from frame to frame. The pressure rise is present across the span.
+            The strongest local gradients sit at the leading edge, and the wake
+            shape changes as the span increases.
+          </p>
+
+          <h2>The numbers</h2>
+          <figure>
+            <img src="blog-cfd-fan-dashboard.webp" alt="Four plots. Top left: pitch-averaged static and total pressure against axial position, with the rotor shaded. Top right: mass-averaged total pressure from hub to shroud at leading and trailing edge. Bottom left: relative Mach at leading edge and absolute Mach at trailing edge against span. Bottom right: mass flow per span station at exit, peaking near 50% span." width="1544" height="1051" loading="lazy">
+            <figcaption>
+              Four views of the same run. Top left: pressure along the axis
+              (pitch-averaged, lightly smoothed). Top right: total pressure
+              across the span at leading edge (LE) and trailing edge (TE).
+              Bottom left: Mach number across the span. Bottom right: mass flow
+              per span station at exit.
+            </figcaption>
+          </figure>
+          <table>
+            <tbody>
+              <tr><th scope="row">Converged mass flow</th><td>0.2742 kg/s</td></tr>
+              <tr><th scope="row">Total-to-total pressure ratio</th><td>1.00060</td></tr>
+              <tr><th scope="row">Total-to-total efficiency</th><td>73.2%</td></tr>
+              <tr><th scope="row">Head rise</th><td>5.16 m</td></tr>
+              <tr><th scope="row">Shaft power</th><td>22.6 W</td></tr>
+              <tr><th scope="row">Volume flow</th><td>0.230 m&sup3;/s</td></tr>
+              <tr><th scope="row">Relative Mach at inlet</th><td>0.048 (mass average)</td></tr>
+              <tr><th scope="row">Absolute Mach at exit</th><td>0.027 (mass average)</td></tr>
+            </tbody>
+          </table>
+          <p>
+            These values come from AxCent's own post-processing variables for
+            the active run: mass flow, total-to-total pressure ratio, total-to-
+            total efficiency, head rise, shaft power and volume flow at the
+            exit station. The dashboard above shows how the same fields vary
+            along the axis and across the span. The fan adds most of its total
+            pressure in the outer half of the span, and the exit mass flow per
+            span station peaks near 50% span at about 0.036 kg/s.
+          </p>
+
+          <h2>What it means, and what it does not</h2>
+          <ul>
+            <li>The result is preliminary and not peer-reviewed.</li>
+            <li>It covers one example geometry and one operating point.</li>
+            <li>The fan is a low-speed machine: the relative Mach number stays below 0.07, and the total pressure rise is about 64 Pa.</li>
+            <li>There is no mesh study and no comparison with experiment yet.</li>
+            <li>The run used 400 iterations. The residual fell by about four decades, but this is not a formal convergence study.</li>
+            <li>Values are read from AxCent output files and plots, so small rounding differences are possible.</li>
+            <li>Other AxCent examples set up for the external FINE/Turbo solver were not part of this note.</li>
+          </ul>
+
+          <h2>Next step</h2>
+          <p>
+            Next I will run the same example on a finer grid, add a second
+            operating point, and compare the spanwise profiles with design data.
+          </p>
+
+          <p class="post__back"><a href="blog.html">&larr; Back to the blog</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Sk. Yasin Arafat</p>
+      <p class="site-footer__top"><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
