@@ -57,17 +57,16 @@
           </p>
 
           <h2>The case</h2>
-          <p>
-            AxCent is turbomachinery design software from Concepts NREC. It
-            ships with a folder of example designs. I picked
-            <em>fan_axial_simple.DES</em>, a small axial fan with four rotor
-            blades. I set the solver to Multi-block, started the run from
-            AxCent's Python interface, and let it finish.
-          </p>
+          <figure>
+            <img src="blog-cfd-fan-rotor.jpg" alt="Rendered view of the four-blade axial fan rotor from the AxCent case: four twisted blades around a hub with a conical nose, on a dark background." width="1400" height="1000" loading="lazy">
+            <figcaption>
+              The rotor from the AxCent case: four blades on the hub, with the
+              hub nose in front. Rendered directly from the blade and hub
+              geometry in <em>fan_axial_simple.DES</em>.
+            </figcaption>
+          </figure>
           <table>
             <tbody>
-              <tr><th scope="row">Software</th><td>AxCent 8.9.12.0 (Concepts NREC)</td></tr>
-              <tr><th scope="row">Example file</th><td>fan_axial_simple.DES</td></tr>
               <tr><th scope="row">Machine</th><td>One axial fan rotor, 4 blades</td></tr>
               <tr><th scope="row">Speed</th><td>1700 rpm (178.02 rad/s)</td></tr>
               <tr><th scope="row">Solver</th><td>Multi-block, full 3D, compressible</td></tr>
