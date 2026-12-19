@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside an axial turbine blade row: a blade-to-blade CFD run — Blog — Sk. Yasin Arafat</title>
+  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a blade-to-blade CFD run of the axial turbine example turb_axial_LowReaction, with convergence history, flow fields and a particle animation.">
+  <meta name="author" content="Sk. Yasin Arafat">
+  <meta name="theme-color" content="#f7f8fa">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://skyasinarafat.github.io/blog-cfd-turbine.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Inside an axial turbine blade row: a blade-to-blade CFD run">
+  <meta property="og:description" content="Preliminary CFD note: convergence history, flow fields and a particle animation from a blade-to-blade CFD run of the axial turbine example turb_axial_LowReaction.">
+  <meta property="og:url" content="https://skyasinarafat.github.io/blog-cfd-turbine.html">
+  <meta property="og:site_name" content="Sk. Yasin Arafat">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__name" href="index.html">Sk. Yasin Arafat</a>
+      <ul class="nav__list">
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="research.html">Research</a></li>
+        <li><a class="nav__link" href="blog.html" aria-current="page">Blog</a></li>
+        <li><a class="nav__link" href="education.html">Education</a></li>
+        <li><a class="nav__link" href="courses.html">Courses</a></li>
+        <li><a class="nav__link" href="experience.html">Experience</a></li>
+        <li><a class="nav__link" href="profiles.html">Profiles</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section page-section" aria-labelledby="post-title">
+      <div class="wrap">
+        <article class="post">
+          <p class="post__meta">
+            <span>December 2026 &middot; CFD note</span>
+            <span class="post__status">Preliminary &middot; not peer-reviewed</span>
+          </p>
+          <h1 class="section__title" id="post-title">Inside an axial turbine blade row: a blade-to-blade CFD run</h1>
+          <p class="post__lede">
+            I ran the example design <em>turb_axial_LowReaction.DES</em> with
+            the built-in flow solver. The run is a blade-to-blade case at
+            mid-span of the 93-blade rotor row. After 300 iterations the
+            residual fell by more than five orders of magnitude. The run gives
+            a total-to-total pressure ratio of 0.739 and a total-to-total
+            efficiency of 90.8%. Below are the convergence history, the flow
+            fields and an animation of flow particles through the passage. The
+            work is preliminary and not yet peer-reviewed.
+          </p>
+
+          <h2>The case</h2>
+          <figure>
+            <img src="blog-cfd-turbine-rotor.jpg" alt="Studio render on a white background: a short metal ring with two rows of blades around it. The front row has many small bright silver rotor blades; behind it is a row of larger, darker guide vanes. A soft shadow falls on the white floor." width="1400" height="1000" loading="lazy">
+            <figcaption>
+              The stage geometry from the case file: the guide vane row
+              (darker) and the rotor blade row (bright) on the hub band. The
+              hub is drawn as a short ring. This CFD run solves the rotor row
+              only.
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="blog-cfd-turbine-rotor-2.jpg" alt="Studio render of the same ring from the other side and a lower angle: the darker guide vanes face the viewer, the silver rotor blades sit behind them, and the ring throws a soft shadow on the white floor." width="1400" height="1000" loading="lazy">
+            <figcaption>
+              The same geometry from the other side, looking into the guide
+              vane row. The blades and the hub come from the blade sections
+              stored in <em>turb_axial_LowReaction.DES</em>.
+            </figcaption>
+          </figure>
+          <table>
+            <tbody>
+              <tr><th scope="row">Machine</th><td>One axial turbine rotor row, 93 blades</td></tr>
+              <tr><th scope="row">Size at mid-span</th><td>Blade height 19 mm (hub radius 254 mm, shroud radius 273 mm); mid-span radius 263 mm</td></tr>
+              <tr><th scope="row">Speed</th><td>4000 rpm (418.9 rad/s); blade speed about 110 m/s at mid-span</td></tr>
+              <tr><th scope="row">Solver</th><td>Multi-block, compressible, blade-to-blade at 50% span</td></tr>
+              <tr><th scope="row">Turbulence model</th><td>Two-equation model</td></tr>
+              <tr><th scope="row">Fluid</th><td>Air (semi-perfect gas)</td></tr>
+              <tr><th scope="row">Grid</th><td>5 blocks, about 5,750 nodes, one cell thick across the stream surface</td></tr>
+              <tr><th scope="row">Iterations</th><td>300</td></tr>
+              <tr><th scope="row">Run time</th><td>About 16 seconds on one process</td></tr>
+              <tr><th scope="row">Boundary conditions</th><td>Inlet total pressure 171.5 kPa at 298.1 K; exit static pressure about 125 kPa</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Convergence</h2>
+          <figure>
+            <img src="blog-cfd-turbine-convergence.webp" alt="Two plots against iteration number from 0 to 300. Top: RMS residual on a log scale, falling from 2.2×10 to the power of minus 2 to 6.4×10 to the power of minus 8, with a small jump near iteration 25. Bottom: total-to-total efficiency in percent on the left axis, which dips to 87.3% near iteration 72 and settles at 90.8%; total-to-total pressure ratio on the right axis, which settles at 0.739." width="1265" height="889" loading="lazy">
+            <figcaption>
+              Top: RMS residual on a log scale. Bottom: total-to-total
+              efficiency (solid, left axis) and total-to-total pressure ratio
+              (dashed, right axis). All curves come from the solver's
+              <em>history.txt</em> file for the 300-iteration run.
+            </figcaption>
+          </figure>
+          <p>
+            The top curve is the RMS residual. It falls from
+            2.2&times;10<sup>&minus;2</sup> at the first step to
+            6.4&times;10<sup>&minus;8</sup> at iteration 300: about 5.5 orders
+            of magnitude. It has a small upward jump near iteration 25, then
+            it keeps falling.
+          </p>
+          <p>
+            The bottom plot shows how the performance settles. The efficiency
+            dips to 87.3% at iteration 72, then rises and stays at 90.8%. The
+            pressure ratio reaches 0.739 near iteration 50 and does not move
+            after that. From iteration 150 to the end, the efficiency stays
+            within 0.01 percentage point.
+          </p>
+
+          <h2>Blade-to-blade at 50% span</h2>
+          <figure>
+            <img src="blog-cfd-turbine-blade2blade.webp" alt="Two contour maps of the blade passage at mid-span, with axial position in millimetres on the horizontal axis and tangential position in millimetres on the vertical axis. The white curved band in the middle is the rotor blade. Left: static pressure, falling from about 140 kPa at inlet through the blade row to about 125 kPa at exit. Right: relative Mach number, low near the blade surfaces and up to about 0.49 on the suction side." width="1732" height="726" loading="lazy">
+            <figcaption>
+              The blade-to-blade surface at 50% span. The horizontal axis is
+              axial position z. The vertical axis is tangential position x,
+              measured as arc length at mid-span. Flow moves from left to
+              right. The white band in the middle is the rotor blade.
+            </figcaption>
+          </figure>
+          <p>
+            This is the surface the solver models: one blade-to-blade plane at
+            half blade height, cut and laid flat. The flow enters at the left
+            at about 45&deg; to the vertical, passes the rotor blade, and
+            leaves at the right with a much smaller swirl angle.
+          </p>
+          <p>
+            On the left, the static pressure is high in front of the blade,
+            near 140 kPa, and falls through the blade row to about 125 kPa
+            behind it. On the right, the relative Mach number is about 0.27
+            at inlet. It rises on the suction side of the blade to a peak of
+            about 0.49, and stays low in a thin band along the blade surfaces
+            and in the wake.
+          </p>
+
+          <h2>Flow along the axis</h2>
+          <figure>
+            <img src="blog-cfd-turbine-profiles.webp" alt="Three line plots against axial position in millimetres, with the blade row shaded. (a) Static pressure in kPa falls from 136 to 125; total pressure falls from 171.5 to 126.7. (b) Absolute Mach number falls from 0.58 to 0.14; relative Mach number rises from 0.27 to 0.40 after a small dip in the blade row. (c) Absolute flow angle falls from plus 76 degrees to minus 19 degrees; relative flow angle falls from plus 59 degrees to minus 71 degrees." width="1811" height="645" loading="lazy">
+            <figcaption>
+              Pitch-averaged flow along the axis, lightly smoothed. The shaded
+              band is the blade row (z &asymp; 40&ndash;63 mm). (a) Static and
+              total pressure. (b) Absolute and relative Mach number.
+              (c) Absolute flow angle &alpha; and relative flow angle &beta;,
+              measured from the axial direction.
+            </figcaption>
+          </figure>
+          <p>
+            Each curve is averaged across the blade pitch at every axial
+            station. In (a), the total pressure drops from 171.5 kPa at inlet
+            to 126.7 kPa at exit, and the static pressure falls from 136.4 kPa
+            to 125.0 kPa. In (b), the absolute Mach number falls from 0.58 to
+            0.14, because the flow loses swirl and slows down. The relative
+            Mach number rises from 0.27 to 0.40 as the blade turns the relative
+            flow. In (c), the absolute flow angle goes from +76&deg; to
+            &minus;19&deg;, and the relative flow angle goes from +59&deg; to
+            &minus;71&deg;.
+          </p>
+
+          <h2>Animation: flow through the rotor passage</h2>
+          <figure>
+            <img src="blog-cfd-turbine-flow.gif" alt="Animated GIF of dark blue particles moving from left to right through the shaded blade passage at mid-span. The particles enter at the left, follow the curve of the passage around the white rotor blade, and leave at the right. The light shading is the relative Mach number." width="814" height="776" loading="lazy">
+            <figcaption>
+              Flow particles in the blade passage at mid-span, in the frame
+              that turns with the rotor. Each dot moves with the local
+              relative flow from inlet (left) to exit (right). The light shading
+              is the relative Mach number.
+            </figcaption>
+          </figure>
+          <p>
+            The particles start at the inlet and follow the relative flow
+            through the passage. They speed up on the suction side, turn with
+            the blade, and leave the passage at the right with a relative flow
+            angle near &minus;71&deg;. The animation has 78 frames and loops.
+          </p>
+
+          <h2>The numbers</h2>
+          <table>
+            <tbody>
+              <tr><th scope="row">Total-to-total pressure ratio</th><td>0.739</td></tr>
+              <tr><th scope="row">Total-to-total efficiency</th><td>90.8%</td></tr>
+              <tr><th scope="row">Total pressure, inlet &rarr; exit</th><td>171.5 &rarr; 126.7 kPa</td></tr>
+              <tr><th scope="row">Static pressure, inlet &rarr; exit</th><td>136.4 &rarr; 125.0 kPa</td></tr>
+              <tr><th scope="row">Total temperature, inlet &rarr; exit</th><td>298.1 &rarr; 275.9 K (drop 22.2 K)</td></tr>
+              <tr><th scope="row">Absolute Mach number, inlet &rarr; exit</th><td>0.582 &rarr; 0.139</td></tr>
+              <tr><th scope="row">Relative Mach number, inlet &rarr; exit</th><td>0.274 &rarr; 0.400</td></tr>
+              <tr><th scope="row">Absolute flow angle, inlet &rarr; exit</th><td>+76.0&deg; &rarr; &minus;18.8&deg;</td></tr>
+              <tr><th scope="row">Relative flow angle, inlet &rarr; exit</th><td>+59.1&deg; &rarr; &minus;71.0&deg;</td></tr>
+            </tbody>
+          </table>
+          <p>
+            These values come from the solver's post-processing for the run
+            and from the mid-span profile file at the leading and trailing
+            edges (mass averages). The efficiency and pressure ratio are the
+            solver's own total-to-total values at the end of the run.
+          </p>
+
+          <h2>What it means, and what it does not</h2>
+          <ul>
+            <li>The result is preliminary and not peer-reviewed.</li>
+            <li>It covers one geometry, one blade-to-blade surface at 50% span, and one operating point.</li>
+            <li>The model solves the 93-blade rotor row only. The guide vane row in the geometry is not part of this run.</li>
+            <li>It is a quasi-3D blade-to-blade case, one cell thick across the stream surface, not a full 3D stage calculation.</li>
+            <li>The solver's mass flow, power and head outputs do not agree with each other in this blade-to-blade setup, so I do not quote them here.</li>
+            <li>There is no mesh study and no comparison with experiment yet.</li>
+            <li>The run used 300 iterations. The residual fell by about 5.5 decades, but this is not a formal convergence study.</li>
+            <li>Values are read from the solver output files and plots, so small rounding differences are possible.</li>
+            <li>Other example designs set up for an external flow solver were not part of this note.</li>
+          </ul>
+
+          <h2>Next step</h2>
+          <p>
+            Next I will run a stage with both the guide vane row and the rotor
+            row, add planes across the span, and check the result on a finer
+            grid and a second operating point.
+          </p>
+
+          <p class="post__back"><a href="blog.html">&larr; Back to the blog</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Sk. Yasin Arafat</p>
+      <p class="site-footer__top"><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
