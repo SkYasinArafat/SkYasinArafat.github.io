@@ -81,11 +81,6 @@
     --chrome-line: rgba(255, 255, 255, 0.10);
     --focus: #6ea8ff;
   }
-
-  ::selection {
-    background: var(--accent);
-    color: #06101f;
-  }
 }
 
 *,
@@ -131,6 +126,13 @@ body {
 ::selection {
   background: var(--accent);
   color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::selection {
+    background: var(--accent);
+    color: #06101f;
+  }
 }
 
 h1,
