@@ -177,6 +177,38 @@
   box-shadow: var(--shadow-sm);
 }
 
+@media (prefers-color-scheme: dark) {
+  .timeline::before {
+    background: linear-gradient(
+      180deg,
+      var(--accent) 0,
+      var(--accent-2) 22%,
+      rgba(214, 228, 255, 0.4) 46%,
+      rgba(214, 228, 255, 0.4) 84%,
+      transparent
+    );
+  }
+
+  .timeline__item::before {
+    background: var(--accent);
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px rgba(110, 168, 255, 0.38),
+      0 0 14px rgba(110, 168, 255, 0.5);
+  }
+
+  .section--tinted .timeline__item::before {
+    box-shadow: 0 0 0 4px var(--bg-tint), 0 0 0 6px rgba(110, 168, 255, 0.38),
+      0 0 14px rgba(110, 168, 255, 0.5);
+  }
+
+  .award-badge {
+    background: #eaf0fa;
+    border-color: rgba(214, 228, 255, 0.32);
+    filter: brightness(0.93) saturate(0.95);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05), var(--shadow-sm);
+  }
+}
+
 /* ---------- Profiles ---------- */
 
 .profile-grid {
