@@ -117,7 +117,7 @@
 .hero__affiliation {
   font-size: 0.9rem;
   letter-spacing: 0.01em;
-  color: rgba(210, 227, 252, 0.74);
+  color: rgba(218, 233, 255, 0.87);
   margin-bottom: 1.6rem;
 }
 
@@ -125,7 +125,7 @@
   max-width: 34rem;
   font-size: 1.1rem;
   line-height: 1.8;
-  color: rgba(226, 238, 255, 0.86);
+  color: rgba(228, 240, 255, 0.93);
   margin-bottom: 2rem;
 }
 
@@ -202,9 +202,9 @@
 }
 
 .hero__links a {
-  color: rgba(214, 230, 252, 0.78);
+  color: rgba(230, 241, 255, 0.94);
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.42);
   padding-bottom: 2px;
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
