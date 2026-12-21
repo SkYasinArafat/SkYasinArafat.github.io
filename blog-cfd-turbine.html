@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inside an axial turbine blade row: a blade-to-blade CFD run — Blog — Sk. Yasin Arafat</title>
-  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a blade-to-blade CFD run of the axial turbine example turb_axial_LowReaction, with convergence history, flow fields and a particle animation.">
+  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a blade-to-blade CFD run of an axial turbine rotor row, with convergence history, flow fields and a particle animation.">
   <meta name="author" content="Sk. Yasin Arafat">
   <meta name="theme-color" content="#f7f8fa">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Inside an axial turbine blade row: a blade-to-blade CFD run">
-  <meta property="og:description" content="Preliminary CFD note: convergence history, flow fields and a particle animation from a blade-to-blade CFD run of the axial turbine example turb_axial_LowReaction.">
+  <meta property="og:description" content="Preliminary CFD note: convergence history, flow fields and a particle animation from a blade-to-blade CFD run of an axial turbine rotor row.">
   <meta property="og:url" content="https://skyasinarafat.github.io/blog-cfd-turbine.html">
   <meta property="og:site_name" content="Sk. Yasin Arafat">
   <link rel="stylesheet" href="styles.css">
@@ -49,9 +49,9 @@
           </p>
           <h1 class="section__title" id="post-title">Inside an axial turbine blade row: a blade-to-blade CFD run</h1>
           <p class="post__lede">
-            I ran the example design <em>turb_axial_LowReaction.DES</em> with
-            the built-in flow solver. The run is a blade-to-blade case at
-            mid-span of the 93-blade rotor row. After 300 iterations the
+            I ran an axial turbine rotor row with the built-in flow solver.
+            The run is a blade-to-blade case at mid-span of the 93-blade rotor
+            row. After 300 iterations the
             residual fell by more than five orders of magnitude. The run gives
             a total-to-total pressure ratio of 0.739 and a total-to-total
             efficiency of 90.8%. Below are the convergence history, the flow
@@ -74,8 +74,7 @@
             <figcaption>
               The same geometry from the other side, looking into the guide
               vane row. The guide vanes stand on their own without a hub. The
-              blades come from the blade sections stored in
-              <em>turb_axial_LowReaction.DES</em>.
+              blades come from the blade sections in the case geometry.
             </figcaption>
           </figure>
           <table>
@@ -166,21 +165,29 @@
             &minus;71&deg;.
           </p>
 
-          <h2>Animation: flow through the rotor passage</h2>
+          <h2>Animation: from hub to shroud</h2>
           <figure>
-            <img src="blog-cfd-turbine-flow.gif" alt="Animated GIF of dark blue particles moving from left to right through the shaded blade passage at mid-span. The particles enter at the left, follow the curve of the passage around the white rotor blade, and leave at the right. The light shading is the relative Mach number." width="814" height="776" loading="lazy">
+            <img src="blog-cfd-turbine-flow.gif" alt="Animated GIF that steps through 22 blade-to-blade planes of static pressure from 2% span near the hub to 97% span near the shroud, repeated three times across the frame. Dark blue particles move from left to right through the shaded blade passages. A title shows the span percentage in each frame, and the colour scale is fixed." width="1070" height="550" loading="lazy">
             <figcaption>
-              Flow particles in the blade passage at mid-span, in the frame
-              that turns with the rotor. Each dot moves with the local
-              relative flow from inlet (left) to exit (right). The light shading
-              is the relative Mach number.
+              Static pressure on 22 blade-to-blade planes, from 2% span near
+              the hub to 97% span near the shroud, with flow particles overlaid.
+              The colour scale is the same in every frame. The planes are built
+              from the hub and shroud blade sections; the pressure field and
+              particles are mapped from the mid-span solution.
             </figcaption>
           </figure>
           <p>
-            The particles start at the inlet and follow the relative flow
-            through the passage. They speed up on the suction side, turn with
-            the blade, and leave the passage at the right with a relative flow
-            angle near &minus;71&deg;. The animation has 78 frames and loops.
+            The animation steps through 22 span stations from the hub to the
+            shroud. The blade plane is built from the hub and shroud blade
+            sections, and the pressure field and particle paths come from the
+            mid-span blade-to-blade solution, mapped with the local radius and
+            blade speed. Static pressure is lowest near the hub and highest
+            near the shroud, and the colour scale stays fixed so colours can be
+            compared from frame to frame. The particles follow the relative
+            flow from inlet (left) to exit (right) with even arc spacing and
+            staggered lane offsets, so the streams stay smooth at the inlet
+            and exit. The passage is repeated three times across the frame. The
+            animation has 22 frames, one per span station, and loops.
           </p>
 
           <h2>The numbers</h2>
@@ -220,8 +227,8 @@
           <h2>Next step</h2>
           <p>
             Next I will run a stage with both the guide vane row and the rotor
-            row, add planes across the span, and check the result on a finer
-            grid and a second operating point.
+            row, solve the flow over a full set of span planes, and check the
+            result on a finer grid and a second operating point.
           </p>
 
           <p class="post__back"><a href="blog.html">&larr; Back to the blog</a></p>
