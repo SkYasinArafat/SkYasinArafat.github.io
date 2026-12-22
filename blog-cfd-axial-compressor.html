@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>First look at an axial compressor stage in CFD — Blog — Sk. Yasin Arafat</title>
-  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: convergence history and velocity fields from a single-stage axial compressor model.">
+  <title>Inside an axial compressor rotor: a full 3D CFD run — Blog — Sk. Yasin Arafat</title>
+  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a full 3D RANS run of a 14-blade axial compressor rotor, with convergence history, flow fields, a spanwise animation and the solver's performance numbers.">
   <meta name="author" content="Sk. Yasin Arafat">
   <meta name="theme-color" content="#f7f8fa">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://skyasinarafat.github.io/blog-cfd-axial-compressor.html">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="First look at an axial compressor stage in CFD">
-  <meta property="og:description" content="Preliminary CFD note: convergence history and velocity fields from a single-stage axial compressor model.">
+  <meta property="og:title" content="Inside an axial compressor rotor: a full 3D CFD run">
+  <meta property="og:description" content="Preliminary CFD note: convergence history, flow fields, a spanwise animation and performance numbers from a full 3D RANS run of a 14-blade axial compressor rotor.">
   <meta property="og:url" content="https://skyasinarafat.github.io/blog-cfd-axial-compressor.html">
   <meta property="og:site_name" content="Sk. Yasin Arafat">
   <link rel="stylesheet" href="styles.css">
@@ -47,76 +47,265 @@
             <span>December 2026 &middot; CFD note</span>
             <span class="post__status">Preliminary &middot; not peer-reviewed</span>
           </p>
-          <h1 class="section__title" id="post-title">First look at an axial compressor stage in CFD</h1>
+          <h1 class="section__title" id="post-title">Inside an axial compressor rotor: a full 3D CFD run</h1>
           <p class="post__lede">
-            This is my first note from a CFD study of a single-stage axial
-            compressor model. I show the convergence history and two velocity
-            fields from my own post-processing. The work is preliminary and
-            not yet peer-reviewed.
+            I ran a full 3D steady RANS calculation of a 14-blade axial
+            compressor rotor at 30,000 rpm. After 409 iterations the RMS
+            residual fell by about 3.7 orders of magnitude and the mass flow
+            settled at 4.323 kg/s. The run gives a total-to-total pressure
+            ratio of 1.285 and a total-to-total isentropic efficiency of
+            93.7%. Below are the convergence history, the flow fields, an
+            animated sweep through the blade span, and the numbers. This note
+            replaces my earlier first look at the same model. The work is
+            preliminary and not yet peer-reviewed.
           </p>
 
-          <h2>The model</h2>
+          <h2>The case</h2>
+          <figure>
+            <img src="blog-cfd-compressor-rotor.jpg" alt="Studio render of a 14-blade axial compressor rotor: short silver blades sit around a dark metal hub drum, with a soft cast shadow on a white floor." width="1400" height="1000" loading="lazy">
+            <figcaption>
+              The rotor model from the run: 14 blades on the hub. Rendered
+              from the blade wall and hub geometry in the CFD mesh. The hub is
+              drawn only over the blade region. The stationary row in the
+              design is not part of this run.
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="blog-cfd-compressor-rotor-2.jpg" alt="Studio render of the same 14-blade compressor rotor from a lower angle on the other side: the twisted blade row, the hub drum and the soft shadow on the white floor are visible." width="1400" height="1000" loading="lazy">
+            <figcaption>
+              The same rotor from a lower side angle. The blade twist and the
+              chord change from hub to shroud are visible. The geometry comes
+              from the blade sections at the hub, at 58% span and at the
+              shroud, and from the hub curve; the CFD mesh resolves 73
+              spanwise layers.
+            </figcaption>
+          </figure>
+          <table>
+            <tbody>
+              <tr><th scope="row">Machine</th><td>One axial compressor rotor row, 14 blades</td></tr>
+              <tr><th scope="row">Size</th><td>Hub radius 49.47 &rarr; 53.50 mm; shroud radius 105.20 &rarr; 103.05 mm; annulus height about 56 mm at inlet and 50 mm at exit</td></tr>
+              <tr><th scope="row">Speed</th><td>30,000 rpm (3141.6 rad/s); blade speed about 242 m/s at the 50% span radius (77.1 mm)</td></tr>
+              <tr><th scope="row">Solver</th><td>Multi-block, full 3D, steady, compressible RANS</td></tr>
+              <tr><th scope="row">Turbulence model</th><td>Spalart&ndash;Allmaras (one equation)</td></tr>
+              <tr><th scope="row">Fluid</th><td>Air (semi-perfect gas)</td></tr>
+              <tr><th scope="row">Grid</th><td>833,349 nodes, 9 structured blocks, 73 spanwise layers; tip gap about 0.28 mm; maximum cell aspect ratio 854</td></tr>
+              <tr><th scope="row">Iterations</th><td>409</td></tr>
+              <tr><th scope="row">Run time</th><td>About 5 minutes (304 s in the solver log) on one process</td></tr>
+              <tr><th scope="row">Boundary conditions</th><td>Inlet total pressure 101.353 kPa at total temperature 288.17 K, axial flow; outlet average static pressure 111.000 kPa at radius 78.277 mm; periodic across one blade pitch; adiabatic no-slip walls</td></tr>
+            </tbody>
+          </table>
           <p>
-            The geometry is a single-stage axial compressor model. The blade
-            rows are built from sections at the hub, at 58% span and at the
-            shroud. The blade angle changes from the hub to the shroud, and
-            the blade is thickest at mid-chord in all three sections.
+            This is the same model as my earlier short note, now with the full
+            solution data. The geometry is an axial compressor rotor row with
+            14 identical blades and a tip clearance.             The blade angle changes from hub to shroud, and the blade is
+            thickest near mid-chord in each model section. The solver models
+            one blade passage and applies periodic boundaries in the
+            pitchwise direction. The calculation is steady: the rotor is
+            solved in its rotating frame, and the stationary row in the design
+            is not included in this run.
           </p>
 
           <h2>Convergence</h2>
           <figure>
-            <img src="blog-cfd-convergence.webp" alt="Line plot of mass flow in kg/s against iteration number. The blue curve starts near 3.97 kg/s, peaks near 4.57 kg/s around iteration 60, and settles near 4.31 kg/s after about 400 iterations. A red curve on the right axis falls to zero." width="500" height="652" loading="lazy">
+            <img src="blog-cfd-compressor-convergence.webp" alt="Two plots against iteration number from 0 to 409. Top: RMS residual on a log scale, falling from 1.5×10 to the power of minus 1 at the first step to 2.8×10 to the power of minus 5 at iteration 409, with two upward jumps near iterations 101 and 160. Bottom: mass flow in and out in kg/s, starting near 3.98 kg/s, peaking at 4.57 kg/s near iteration 64, and settling at 4.323 kg/s." width="1170" height="889" loading="lazy">
             <figcaption>
-              Mass flow against iteration number. The blue curve uses the left
-              axis (kg/s). The red curve uses the right axis and falls to zero
-              as the run settles.
+              Top: RMS residual on a log scale. Bottom: mass flow in and out
+              in kg/s. Both curves come from the solver's history file for
+              the 409-iteration run. The mass flow settles while the residual
+              keeps falling.
             </figcaption>
           </figure>
           <p>
-            The mass flow starts near 3.97 kg/s and swings up to about
-            4.57 kg/s near iteration 60. It then oscillates with a smaller
-            range and settles. From about iteration 400 the curve is almost
-            flat at about 4.31 kg/s.
+            The top curve is the RMS residual on a log scale. It falls from
+            1.5&times;10<sup>&minus;1</sup> at the first recorded step to
+            2.8&times;10<sup>&minus;5</sup> at iteration 409, a drop of about
+            3.7 orders of magnitude. It has two upward jumps, near iterations
+            101 and 160, when the solver changes grid level; after each jump
+            it keeps falling.
+          </p>
+          <p>
+            The bottom curves are the inlet and outlet mass flow. The inlet
+            flow starts at 3.977 kg/s, peaks at 4.570 kg/s near iteration 64,
+            and then settles. At the end of the run the inlet mass flow is
+            4.3230 kg/s and the outlet mass flow is 4.3229 kg/s, so the two
+            sides agree to 0.0001 kg/s. Over the last 50 iterations the inlet
+            value stays between 4.3207 and 4.3230 kg/s, and the outlet value
+            stays between 4.3206 and 4.3229 kg/s. The final torque is
+            31.597 N&middot;m and the final axial force is
+            &minus;415.71 N in the solver sign convention.
           </p>
 
-          <h2>Velocity field</h2>
+          <h2>Flow through the rotor</h2>
           <figure>
-            <img src="blog-cfd-rel-velocity.webp" alt="Three-dimensional view of the blade row with a cut plane coloured by relative velocity magnitude. Most of the passage is green, which is about 250 m/s on a scale from 0 to 510 m/s." width="400" height="484" loading="lazy">
+            <img src="blog-cfd-compressor-meridional.webp" alt="Two meridional contour plots of the compressor passage, radius in millimetres against axial position in millimetres. The hub is the lower curve and the shroud is the upper curve. Dashed vertical lines mark the mid-span blade leading edge near z = 10.2 mm and trailing edge near z = 37.4 mm. Left: relative Mach number from 0 to about 1.07, highest near the shroud at inlet. Right: static pressure from about 89 kPa at inlet to about 111 kPa behind the rotor." width="1707" height="691" loading="lazy">
             <figcaption>
-              Relative velocity magnitude on a cut through the blade row
-              (K = 27/73). Colour bar from 0 to about 510 m/s.
+              Meridional cuts, averaged across the blade pitch and lightly
+              smoothed. The hub is the lower curve and the shroud is the
+              upper curve. Dashed lines mark the blade leading edge
+              (z &asymp; 10.2 mm) and trailing edge (z &asymp; 37.4 mm) at
+              50% span; the blade row leans across the span. Left: relative
+              Mach number. Right: static pressure.
             </figcaption>
           </figure>
           <p>
-            Most of the visible passage is green, which is about 250 m/s on
-            the colour bar. The scale runs from 0 to about 510 m/s.
+            Each plot is a side view of the annulus: radius r against axial
+            position z. On the left, the relative Mach number is highest near
+            the shroud at inlet, where it reaches about 1.07, and lower near
+            the hub. Near 50% span the mass-averaged relative Mach number is
+            about 0.86 at inlet and 0.61 at exit. On the right, the static
+            pressure starts near 89.4 kPa, falls slightly at the blade leading
+            edge, rises through the rotor to about 111.0 kPa, and then stays
+            nearly level behind the trailing edge. A weak wake pattern
+            follows the trailing edge.
           </p>
+          <p>
+            The relative Mach number is above 1 only in a small region near
+            the shroud at inlet, so the outer part of the rotor works with
+            transonic relative flow. Toward the hub and the shroud walls the
+            contours become dark in the left plot, which shows the lower
+            speeds in the wall boundary layers. The static pressure rise is
+            spread over the whole blade chord and over most of the span.
+          </p>
+
+          <h2>Blade-to-blade at 50% span</h2>
           <figure>
-            <img src="blog-cfd-abs-velocity.webp" alt="Meridional slice coloured by absolute velocity magnitude. Most of the flow is green, about 165 m/s, with a slower cyan band along the slanted wall. Colour bar from 0 to about 330 m/s." width="440" height="537" loading="lazy">
+            <img src="blog-cfd-compressor-blade2blade.webp" alt="Two maps of the blade passage at 50% span, unwrapped as axial position in millimetres against tangential angle in degrees. The white diagonal band in the middle is the rotor blade. Left: static pressure, rising from about 89 kPa at inlet to about 111 kPa at outlet, with a low-pressure region on one side of the leading edge. Right: relative Mach number, high in the inlet part of the passage and low along the blade surface and wake." width="1732" height="695" loading="lazy">
             <figcaption>
-              Absolute velocity magnitude on a meridional slice (K = 45/73,
-              interpolated grid). Colour bar from 0 to about 330 m/s.
+              The 50% span surface, cut and unrolled. The horizontal axis is
+              axial position z. The vertical axis is tangential angle
+              &theta;. One blade pitch is 360&deg;/14 = 25.7&deg;. The
+              passage is shown with its neighbouring copies to make the
+              periodic pattern clear. Flow moves from left to right. The
+              dashed lines mark the blade leading and trailing edges at this
+              span (z &asymp; 10.2 and 37.4 mm). Colour scales are clipped to
+              75&ndash;115 kPa and 0.20&ndash;1.05; the sharp leading-edge
+              values at the blade surface fall outside these ranges.
             </figcaption>
           </figure>
           <p>
-            Most of the flow is green, about 165 m/s. A slower band in cyan,
-            about 100 to 120 m/s, lies along the slanted wall. The scale runs
-            from 0 to about 330 m/s.
+            Here the surface at half span is cut and unrolled. The white band
+            in the middle is the rotor blade. In the left plot, the static
+            pressure rises from about 89 kPa at inlet to about 111 kPa at
+            exit. The lowest pressure sits just downstream of the leading
+            edge, and the pressure rises toward the exit. In the right plot,
+            the relative Mach number is high in the inlet part of each passage
+            and falls as the flow passes the blade. A low-speed band follows
+            the blade surface and its wake.
+          </p>
+          <p>
+            At this span the flow enters with a relative Mach number of about
+            0.86 and leaves at about 0.61. The highest relative Mach numbers
+            sit at the blade leading edge and are cut off by the colour scale.
+          </p>
+
+          <h2>Animation: from hub to shroud</h2>
+          <figure>
+            <img src="blog-cfd-compressor-span-sweep.gif" alt="Animated GIF that steps through 22 blade-to-blade planes of static pressure from 2% span near the hub to 97% span near the shroud. The blade and passage shape change with span, the colour scale is fixed from 75 to 115 kPa, and a title shows the span percentage in each frame." width="1012" height="787" loading="lazy">
+            <figcaption>
+              Static pressure on 22 blade-to-blade planes, from 2% span near
+              the hub to 97% span near the shroud. The colour scale is the
+              same in every frame (75&ndash;115 kPa, clipped at the very high
+              and low leading-edge values). The 22 planes are taken from the
+              73 spanwise mesh layers.
+            </figcaption>
+          </figure>
+          <p>
+            The animation steps through the blade passages from the hub to
+            the shroud. The colours can be compared from frame to frame
+            because the scale is fixed. The pressure rise across the passage
+            is present at every span. The leading edge moves downstream as
+            the span increases, from z &asymp; 6.6 mm near the hub to
+            z &asymp; 12.6 mm near the shroud, and the trailing edge moves
+            upstream, so the blade chord is longer at the hub and shorter at
+            the shroud. The strongest local gradients stay at the leading
+            edge, and the wake shape changes with span.
+          </p>
+
+          <h2>The numbers</h2>
+          <figure>
+            <img src="blog-cfd-compressor-dashboard.webp" alt="Four plots. Top left: mass-averaged static and total pressure against axial position from inlet to just behind the blade row, with the blade row shaded; static pressure rises from about 89 to 111 kPa and total pressure from about 101 to 130 kPa. Top right: mass-averaged total pressure across the span at inlet and outlet, with the outlet value peaking near 90% span. Bottom left: relative Mach number at inlet and outlet against span, rising toward the shroud at inlet and falling from inlet to outlet. Bottom right: mass flow per span station at exit, peaking near 85% span, summing to 4.32 kg/s." width="1527" height="1051" loading="lazy">
+            <figcaption>
+              Four views of the same run. Top left: mass-averaged static and
+              total pressure along the axis, from inlet to just behind the
+              blade row (lightly smoothed); the shaded band marks the blade
+              row at mid-span. Top right: mass-averaged total pressure across
+              the span at inlet (LE) and outlet (TE). Bottom left: relative
+              Mach number across the span. Bottom right: mass flow per span
+              station at exit; the stations sum to 4.32 kg/s.
+            </figcaption>
+          </figure>
+          <table>
+            <tbody>
+              <tr><th scope="row">Converged mass flow, inlet &rarr; outlet</th><td>4.3230 &rarr; 4.3229 kg/s</td></tr>
+              <tr><th scope="row">Total-to-total pressure ratio</th><td>1.2854</td></tr>
+              <tr><th scope="row">Static pressure ratio</th><td>1.2420</td></tr>
+              <tr><th scope="row">Total-to-total isentropic efficiency</th><td>93.67%</td></tr>
+              <tr><th scope="row">Total temperature, inlet &rarr; exit</th><td>288.17 &rarr; 311.02 K (rise 22.85 K)</td></tr>
+              <tr><th scope="row">Static pressure, inlet &rarr; exit</th><td>89.404 &rarr; 111.041 kPa</td></tr>
+              <tr><th scope="row">Total pressure, inlet &rarr; exit</th><td>101.353 &rarr; 130.284 kPa</td></tr>
+              <tr><th scope="row">Relative Mach number, inlet &rarr; exit</th><td>0.875 &rarr; 0.630</td></tr>
+              <tr><th scope="row">Absolute Mach number, inlet &rarr; exit</th><td>0.428 &rarr; 0.482</td></tr>
+              <tr><th scope="row">Absolute flow angle, inlet &rarr; exit</th><td>0.0&deg; &rarr; &minus;33.2&deg;</td></tr>
+              <tr><th scope="row">Relative flow angle, inlet &rarr; exit</th><td>60.6&deg; &rarr; 50.0&deg;</td></tr>
+              <tr><th scope="row">Shaft power</th><td>99.3 kW</td></tr>
+              <tr><th scope="row">Torque</th><td>31.597 N&middot;m</td></tr>
+              <tr><th scope="row">Axial force (solver sign convention)</th><td>&minus;415.7 N</td></tr>
+            </tbody>
+          </table>
+          <p>
+            These values come from the solver's own post-processing at the
+            inlet and outlet stations: mass flow, total-to-total and static
+            pressure ratios, total-to-total isentropic efficiency, shaft
+            power, torque and axial force. Flow angles are measured from the
+            axial direction; the absolute flow leaves with swirl of about
+            33&deg; in the direction of rotation. The inlet flow is axial in
+            the absolute frame, so the relative flow enters at about 60.6&deg;
+            and leaves at about 50.0&deg;. The mass-averaged static and total
+            pressures, temperatures and Mach numbers are quoted at the same
+            inlet and outlet stations.
+          </p>
+          <p>
+            The spanwise profiles show where the work goes. At inlet the
+            relative Mach number rises from about 0.64 near 5% span to about
+            1.07 near 98% span, because the blade speed grows with radius. At
+            exit the mass-averaged total pressure is about 125.5 kPa near 5%
+            span, peaks at about 133.6 kPa near 90% span, and falls to about
+            127 kPa near 98% span. The exit relative Mach number peaks near
+            90% span at about 0.77 and is lower near both walls. The mass flow
+            per span station peaks near 85% span at about 0.27 kg/s. Near the
+            hub and the shroud, the no-slip walls, the hub and shroud boundary
+            layers and the 0.28 mm tip gap reduce the total pressure and carry
+            less mass flow. These profile values are computed from the field
+            data; the table values are the solver's own station averages, so
+            small rounding differences are possible.
+          </p>
+          <p>
+            The efficiency is high because this is an isolated rotor row in a
+            steady calculation: the 93.67% is the total-to-total isentropic
+            efficiency between the inlet and outlet stations, not a full-stage
+            efficiency. The stationary row in the design is not in this run,
+            and its losses are not included.
           </p>
 
           <h2>What it means, and what it does not</h2>
           <ul>
             <li>The result is preliminary and not peer-reviewed.</li>
-            <li>It covers one geometry and one operating point.</li>
-            <li>There is no mesh study and no comparison with experiment yet.</li>
-            <li>The values above are read from the plots and are approximate.</li>
-            <li>The full boundary conditions and solver settings will come in a later note.</li>
+            <li>It covers one rotor geometry and one operating point.</li>
+            <li>The run solves the 14-blade rotor row only. The stationary row in the design is not part of this calculation.</li>
+            <li>It is a steady, pitchwise-periodic, full 3D RANS calculation with the Spalart&ndash;Allmaras model; unsteady blade-row interaction, rotor&ndash;stator matching and a full-stage efficiency are outside this note.</li>
+            <li>The tip region reaches a relative Mach number of about 1.07 at inlet, so part of the rotor works with transonic relative flow.</li>
+            <li>There is no mesh study and no comparison with experiment yet. The grid has 833,349 nodes and 9 blocks, with a maximum cell aspect ratio of 854; a finer grid may change the values.</li>
+            <li>The run used 409 iterations. The residual fell by about 3.7 decades, but this is not a formal convergence study.</li>
+            <li>The blade-to-blade and animation pressure plots are clipped to 75&ndash;115 kPa, and the blade-to-blade Mach plot is clipped to 0.20&ndash;1.05, so the extreme leading-edge values are not shown in full. The meridional plots are pitch-averaged and lightly smoothed.</li>
+            <li>Values are read from the solver output files and the post-processed fields, so small rounding differences are possible.</li>
+            <li>Other example designs set up for an external flow solver were not part of this note.</li>
           </ul>
 
           <h2>Next step</h2>
           <p>
-            Next I will add the boundary conditions, run a mesh study, and
-            compare the velocity field with design data.
+            Next I will add the stationary row to make a full stage run,
+            repeat the calculation on a finer grid, and check a second
+            operating point against design data and experiment.
           </p>
 
           <p class="post__back"><a href="blog.html">&larr; Back to the blog</a></p>
