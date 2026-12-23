@@ -143,6 +143,24 @@
             &minus;308.14 N in the solver sign convention.
           </p>
 
+          <h2>Result on the rotor body in 3D</h2>
+          <figure>
+            <img src="blog-cfd-radial-turbine-3d-result.webp" alt="3D render of the 12-blade radial turbine rotor on a pale background, with a colour bar on the right. Twelve curved blades wrap around a grey tapered hub and round back face; the blade surfaces are coloured by static pressure from the CFD wall solution, from 120 kPa (dark blue) to 260 kPa (red), with orange to red near the outer blade edges and blue to teal toward the hub." width="1600" height="1000" loading="lazy">
+            <figcaption>
+              The full rotor body in 3D, with the blade wall static pressure
+              from the run. The 12 blades sit on the tapered hub and back face,
+              shown in grey. The colour scale is 120&ndash;260 kPa; the values
+              sampled on the blade surfaces range from 122.6 to 258.6 kPa.
+            </figcaption>
+          </figure>
+          <p>
+            The pressure is highest at the outer inlet radius (orange to red)
+            and falls toward the hub and the axial exit (blue to teal), as the
+            gas gives up energy to the wheel. The open inlet edges of the
+            blades carry the highest pressure, while the long curved blade
+            surfaces sit at the lower end of the scale.
+          </p>
+
           <h2>Flow through the rotor</h2>
           <figure>
             <img src="blog-cfd-radial-turbine-meridional.webp" alt="Two meridional contour plots of the radial turbine passage, radius in millimetres against axial position in millimetres. The hub is the lower curve and the shroud is the upper curve. Dashed vertical lines mark the mid-span blade leading edge near z = 3.5 mm and trailing edge near z = 20.0 mm. Left: relative Mach number from 0 to 0.80, below 1 everywhere. Right: static pressure from 110 to 255 kPa, falling from inlet to exit." width="1717" height="647" loading="lazy">

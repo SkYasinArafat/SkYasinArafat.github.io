@@ -135,6 +135,28 @@
             &minus;415.71 N in the solver sign convention.
           </p>
 
+          <h2>Result on the rotor body in 3D</h2>
+          <figure>
+            <img src="blog-cfd-compressor-3d-result.webp" alt="3D render of the 14-blade compressor rotor on a pale background, with a colour bar on the right. Fourteen curved blades sit around a grey hub drum; the blade surfaces are coloured by static pressure at the wall, from 50 kPa (dark blue) to 150 kPa (red). Most blade surfaces are blue to teal, with yellow to orange near the leading edges." width="1600" height="1000" loading="lazy">
+            <figcaption>
+              The full rotor body in 3D, with the blade wall static pressure
+              from the run. The 14 blades sit on the hub drum, shown in grey.
+              The colour scale is 50&ndash;150 kPa. The values sampled on the
+              plotted blade surfaces range from 32.5 to 176.6 kPa, so the
+              highest leading-edge values are clipped at the top of the scale
+              and the lowest at the bottom.
+            </figcaption>
+          </figure>
+          <p>
+            The wall pressure follows the work done by the rotor. On each
+            blade, the higher-pressure region near the leading edge appears
+            yellow to red, and the lower-pressure side appears blue to teal.
+            The largest local peaks and dips sit very near the leading edge,
+            where the flow turns sharply onto the blade. The same drop on the
+            suction side pairs with the high relative Mach number seen in the
+            meridional and blade-to-blade plots.
+          </p>
+
           <h2>Flow through the rotor</h2>
           <figure>
             <img src="blog-cfd-compressor-meridional.webp" alt="Two meridional contour plots of the compressor passage, radius in millimetres against axial position in millimetres. The hub is the lower curve and the shroud is the upper curve. Dashed vertical lines mark the mid-span blade leading edge near z = 10.2 mm and trailing edge near z = 37.4 mm. Left: relative Mach number from 0 to about 1.07, highest near the shroud at inlet. Right: static pressure from about 89 kPa at inlet to about 111 kPa behind the rotor." width="1707" height="691" loading="lazy">

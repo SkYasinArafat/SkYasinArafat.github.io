@@ -110,6 +110,26 @@
             spanwise profile table at exit gives 0.2742 kg/s.
           </p>
 
+          <h2>Result on the rotor body in 3D</h2>
+          <figure>
+            <img src="blog-cfd-fan-3d-result.webp" alt="3D render of the four-blade fan rotor on a pale background, with a colour bar on the right. All four blades and the hub nose are shown; the blade surfaces are coloured by static pressure from the CFD run, from 99.70 kPa (dark blue) to 100.45 kPa (red). Most of each blade is teal, near 100 kPa, with narrow yellow to red bands near the blade edges." width="1600" height="1000" loading="lazy">
+            <figcaption>
+              The full rotor body in 3D, with the blade surfaces coloured by
+              static pressure from the CFD solution. The hub is shown in grey.
+              Values are sampled from the solved flow field on the blade
+              surface. The colour scale is 99.70&ndash;100.45 kPa; the sampled
+              blade values range from 99.75 to 100.43 kPa.
+            </figcaption>
+          </figure>
+          <p>
+            The blade-surface pressure changes by about 0.7 kPa around the
+            rotor. On this lightly loaded, low-speed fan most of the blade sits
+            near 100.0 kPa (teal in the figure); the largest changes are near
+            the blade leading edges, where the flow first meets the blade. The
+            picture shows how small the local pressure changes are next to the
+            absolute level of about 100 kPa.
+          </p>
+
           <h2>Flow through the rotor</h2>
           <figure>
             <img src="blog-cfd-fan-meridional.webp" alt="Two meridional contour plots of the fan passage: radius in metres against axial position in metres. The hub is the lower curve and the shroud is the top edge. Dashed vertical lines mark the blade leading edge near 0.114 m and trailing edge near 0.165 m. Left: relative Mach number, highest near the shroud at inlet, about 0.06. Right: static pressure, near 99.99 kPa at inlet and rising to about 100.01 kPa behind the rotor." width="1742" height="656" loading="lazy">
