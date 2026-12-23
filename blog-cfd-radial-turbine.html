@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside a radial turbine rotor: a full 3D CFD run — Blog — Sk. Yasin Arafat</title>
+  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a full 3D RANS run of a 12-blade radial-inflow, axial-outflow turbine rotor, with convergence history, flow fields, a spanwise animation and performance numbers.">
+  <meta name="author" content="Sk. Yasin Arafat">
+  <meta name="theme-color" content="#f7f8fa">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://skyasinarafat.github.io/blog-cfd-radial-turbine.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Inside a radial turbine rotor: a full 3D CFD run">
+  <meta property="og:description" content="Preliminary CFD note: convergence history, flow fields, a spanwise animation and performance numbers from a full 3D RANS run of a 12-blade radial turbine rotor.">
+  <meta property="og:url" content="https://skyasinarafat.github.io/blog-cfd-radial-turbine.html">
+  <meta property="og:site_name" content="Sk. Yasin Arafat">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__name" href="index.html">Sk. Yasin Arafat</a>
+      <ul class="nav__list">
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="research.html">Research</a></li>
+        <li><a class="nav__link" href="blog.html" aria-current="page">Blog</a></li>
+        <li><a class="nav__link" href="education.html">Education</a></li>
+        <li><a class="nav__link" href="courses.html">Courses</a></li>
+        <li><a class="nav__link" href="experience.html">Experience</a></li>
+        <li><a class="nav__link" href="profiles.html">Profiles</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section page-section" aria-labelledby="post-title">
+      <div class="wrap">
+        <article class="post">
+          <p class="post__meta">
+            <span>December 2026 &middot; CFD note</span>
+            <span class="post__status">Preliminary &middot; not peer-reviewed</span>
+          </p>
+          <h1 class="section__title" id="post-title">Inside a radial turbine rotor: a full 3D CFD run</h1>
+          <p class="post__lede">
+            I ran a full 3D steady RANS calculation of a 12-blade radial-inflow,
+            axial-outflow turbine rotor at about 170,000 rpm. After 500
+            iterations the RMS residual fell by about 2.6 orders of magnitude
+            and the mass flow settled at 0.19343 kg/s. The run gives a
+            total-to-total pressure ratio of 0.5528, which is an expansion
+            ratio of about 1.81, a total-to-total isentropic efficiency of
+            87.25%, and 23.26 kW of shaft power. Below are the convergence
+            history, the flow fields, an animated sweep through the blade span,
+            and the numbers. This is a single rotor wheel; the nozzle row of a
+            full stage is not part of this run. The work is preliminary and not
+            yet peer-reviewed.
+          </p>
+
+          <h2>The case</h2>
+          <figure>
+            <img src="blog-cfd-radial-turbine-rotor.jpg" alt="Studio render of a 12-blade radial turbine rotor: silver blades curve around a dark tapered hub, with a round back face and a soft cast shadow on a white floor." width="1400" height="1000" loading="lazy">
+            <figcaption>
+              The rotor model from the run: 12 blades on the tapered hub.
+              Rendered from the blade and hub geometry in the CFD mesh. The
+              calculation includes the rotor wheel only; the nozzle row of a
+              full stage is not part of this run.
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="blog-cfd-radial-turbine-rotor-2.jpg" alt="Studio render of the same 12-blade radial turbine rotor from a lower angle on the other side: the twisted blades, tapered hub and round back face are visible above the soft shadow on the white floor." width="1400" height="1000" loading="lazy">
+            <figcaption>
+              The same rotor from a lower side angle. The flow enters at the
+              outer radius and leaves along the axis, and the blade twist and
+              passage shape change from hub to shroud. The CFD mesh resolves 73
+              spanwise layers.
+            </figcaption>
+          </figure>
+          <table>
+            <tbody>
+              <tr><th scope="row">Machine</th><td>One radial-inflow, axial-outflow turbine rotor wheel, 12 blades</td></tr>
+              <tr><th scope="row">Size</th><td>Radial inlet at radius 30.635 mm, annulus height 9.37 mm (z &minus;1.95 &rarr; 7.42 mm); axial exit at z = 44 mm, hub radius 4.25 mm, shroud radius 24.0 mm</td></tr>
+              <tr><th scope="row">Speed</th><td>169,997 rpm (17,802 rad/s); blade speed 545.4 m/s at the inlet radius, 427.3 m/s at the exit shroud and 75.7 m/s at the exit hub</td></tr>
+              <tr><th scope="row">Solver</th><td>Multi-block, full 3D, steady, compressible RANS</td></tr>
+              <tr><th scope="row">Turbulence model</th><td>Spalart&ndash;Allmaras (one equation)</td></tr>
+              <tr><th scope="row">Fluid</th><td>Air (semi-perfect gas, &gamma; = 1.35, C<sub>p</sub> = 1107.2 J/(kg&middot;K))</td></tr>
+              <tr><th scope="row">Grid</th><td>910,184 nodes, 8 structured blocks, 73 spanwise layers; passage inlet area 1.5031 cm<sup>2</sup>, exit area 1.4606 cm<sup>2</sup></td></tr>
+              <tr><th scope="row">Iterations</th><td>500</td></tr>
+              <tr><th scope="row">Run time</th><td>About 12 minutes (700 s in the solver log) on one process</td></tr>
+              <tr><th scope="row">Boundary conditions</th><td>Radial inflow at radius 30.635 mm and axial outflow at z = 44 mm; periodic across one blade pitch; adiabatic no-slip walls</td></tr>
+            </tbody>
+          </table>
+          <p>
+            This is a radial turbine rotor wheel with 12 identical blades. The
+            flow enters radially inward at the outer radius of 30.635 mm and
+            leaves along the axis at z = 44 mm. The hub tapers from 30.635 mm
+            at inlet down to 4.25 mm at the exit, while the shroud goes from
+            30.635 mm at inlet to 24.0 mm at the exit, so the flow turns about
+            90&deg; as the passage shrinks toward the axis. At 50% span the
+            blade runs from z &asymp; 3.5 mm to z &asymp; 20.0 mm, at radii
+            between about 15.8 and 27.9 mm, and the blade midline is about
+            47.3 mm long. The solver models one blade passage with periodic
+            boundaries in the pitchwise direction. The calculation is steady:
+            the rotor is solved in its rotating frame, and the nozzle row of a
+            full stage is not included in this run.
+          </p>
+
+          <h2>Convergence</h2>
+          <figure>
+            <img src="blog-cfd-radial-turbine-convergence.webp" alt="Two plots against iteration number from 0 to 500. Top: RMS residual on a log scale, falling from 2.0×10 to the power of minus 1 at the first step to 5.7×10 to the power of minus 4 at iteration 500, with upward jumps near iterations 101 and 201. Bottom: mass flow in and out in kg/s, with an outlet spike to about 0.303 kg/s near iteration 33, settling at 0.19343 kg/s." width="1202" height="889" loading="lazy">
+            <figcaption>
+              Top: RMS residual on a log scale. Bottom: mass flow in and out
+              in kg/s. Both curves come from the solver's history file for
+              the 500-iteration run. The mass flow settles while the residual
+              keeps falling.
+            </figcaption>
+          </figure>
+          <p>
+            The top curve is the RMS residual on a log scale. It starts at
+            0.2030 at the first recorded step and ends at 5.67&times;10<sup>&minus;4</sup>
+            at iteration 500, a drop of about 2.55 orders of magnitude. It has
+            two upward jumps, near iterations 101 and 201, when the solver
+            changes grid level; after each jump it keeps falling. Over the last
+            50 iterations the residual stays between 5.67&times;10<sup>&minus;4</sup>
+            and 9.75&times;10<sup>&minus;4</sup>.
+          </p>
+          <p>
+            The bottom curves are the inlet and outlet mass flow. The outlet
+            flow starts at 0.1853 kg/s, jumps to a peak of 0.3029 kg/s near
+            iteration 33, and then settles. The inlet flow starts at
+            0.1965 kg/s, falls to 0.1875 kg/s, peaks at 0.2034 kg/s near
+            iteration 124, and then settles. At the end of the run the inlet
+            mass flow is 0.19343 kg/s and the outlet mass flow is
+            0.19343 kg/s. Over the last 50 iterations the inlet value stays
+            between 0.19336 and 0.19343 kg/s, and the outlet value stays
+            between 0.19341 and 0.19348 kg/s. The final torque is
+            &minus;1.3065 N&middot;m and the final axial force is
+            &minus;308.14 N in the solver sign convention.
+          </p>
+
+          <h2>Flow through the rotor</h2>
+          <figure>
+            <img src="blog-cfd-radial-turbine-meridional.webp" alt="Two meridional contour plots of the radial turbine passage, radius in millimetres against axial position in millimetres. The hub is the lower curve and the shroud is the upper curve. Dashed vertical lines mark the mid-span blade leading edge near z = 3.5 mm and trailing edge near z = 20.0 mm. Left: relative Mach number from 0 to 0.80, below 1 everywhere. Right: static pressure from 110 to 255 kPa, falling from inlet to exit." width="1717" height="647" loading="lazy">
+            <figcaption>
+              Meridional cuts, averaged across the blade pitch and lightly
+              smoothed. The hub is the lower curve and the shroud is the
+              upper curve. Dashed lines mark the blade leading edge
+              (z &asymp; 3.5 mm) and trailing edge (z &asymp; 20.0 mm) at
+              50% span. Left: relative Mach number. Right: static pressure.
+            </figcaption>
+          </figure>
+          <p>
+            Each plot is a side view of the annulus: radius r against axial
+            position z. Flow enters from the left at the outer radius and
+            turns toward the axis as it moves to the right. On the left, the
+            relative Mach number stays below 1 everywhere and reaches a
+            maximum of about 0.80. Near mid-passage it is about 0.39 at inlet
+            and about 0.36 at exit. On the right, the static pressure falls
+            through the rotor as the flow does work. Near the passage midline
+            it drops from about 245.6 kPa at inlet to about 139.0 kPa at exit;
+            at the exit it is about 114.6 kPa near the hub and 165.8 kPa near
+            the shroud. Toward the hub and shroud walls the contours become
+            dark in the left plot, which shows the lower speeds in the wall
+            boundary layers.
+          </p>
+
+          <h2>Blade-to-blade at 50% span</h2>
+          <figure>
+            <img src="blog-cfd-radial-turbine-blade2blade.webp" alt="Two maps of one blade passage at 50% span, unrolled as streamwise distance in millimetres against tangential coordinate in millimetres. The white curved band in the middle is the rotor blade. Left: static pressure from 130 to 255 kPa, highest at inlet and lowest near the blade wake. Right: relative Mach number from 0 to 0.70, highest in the inlet part of the passage and low along the blade surface and wake." width="1713" height="577" loading="lazy">
+            <figcaption>
+              The 50% span surface, cut and unrolled for one blade passage.
+              The horizontal axis is streamwise distance s from inlet to exit
+              (0&ndash;47.5 mm). The vertical axis is the unwrapped tangential
+              coordinate r&middot;&theta; (&plusmn;8.3 mm). One blade pitch is
+              360&deg;/12 = 30&deg;. Flow moves from left to right. The white
+              band is the rotor blade. Colour scales are clipped to
+              130&ndash;255 kPa and 0&ndash;0.70; the sharp near-wall and
+              leading-edge values fall outside these ranges.
+            </figcaption>
+          </figure>
+          <p>
+            Here the surface at half span is cut and unrolled. The white band
+            in the middle is the rotor blade. In the left plot, the static
+            pressure starts near 245&ndash;250 kPa at inlet and falls through
+            the passage; the lowest values sit near the blade and its wake,
+            around 138 kPa. In the right plot, the relative Mach number is
+            highest in the inlet part of the passage, where it reaches about
+            0.67, and falls toward the blade and the wake. A low-speed wake
+            band with a relative Mach number of about 0.04 follows the blade
+            near s &asymp; 25 mm.
+          </p>
+          <p>
+            At this span the mass-averaged relative Mach number is about 0.405
+            at inlet and 0.363 at exit. The plane is taken at 50.13% span. The
+            hub and shroud walls, and the blade surface boundary layers, are
+            outside this cut.
+          </p>
+
+          <h2>Animation: from hub to shroud</h2>
+          <figure>
+            <img src="blog-cfd-radial-turbine-span-sweep.gif" alt="Animated GIF that steps through 22 blade-to-blade planes of static pressure from 2% span near the hub to 97% span near the shroud. The blade and passage shape change with span, the colour scale is fixed from 110 to 260 kPa, and a title shows the span percentage in each frame." width="1172" height="522" loading="lazy">
+            <figcaption>
+              Static pressure on 22 blade-to-blade planes, from 2% span near
+              the hub to 97% span near the shroud. The colour scale is the
+              same in every frame (110&ndash;260 kPa, clipped at the highest
+              and lowest values). The 22 planes are taken from the 73
+              spanwise mesh layers.
+            </figcaption>
+          </figure>
+          <p>
+            The animation steps through the blade passages from the hub to
+            the shroud. The colours can be compared from frame to frame
+            because the scale is fixed. The pressure fall across the passage
+            is present at every span. The passage narrows toward the exit, and
+            its shape and the blade position change with span as the hub
+            radius changes. The strongest local gradients stay near the blade
+            leading edge, and the wake shape changes with span.
+          </p>
+
+          <h2>The numbers</h2>
+          <figure>
+            <img src="blog-cfd-radial-turbine-dashboard.webp" alt="Four plots. Top left: mass-averaged static and total pressure against streamwise position from inlet to exit, falling from about 248 to 152 kPa static and 323 to 176 kPa total. Top right: mass-averaged total pressure across the span at inlet and outlet, with the outlet value peaking near 67% span. Bottom left: relative Mach number at inlet and outlet against span. Bottom right: mass flow per span station at exit, peaking near 79% span, summing to 0.1936 kg/s." width="1509" height="1051" loading="lazy">
+            <figcaption>
+              Four views of the same run. Top left: mass-averaged static and
+              total pressure along the streamwise direction, from inlet to
+              exit (binned and lightly smoothed). Top right: mass-averaged
+              total pressure across the span at inlet (LE) and outlet (TE).
+              Bottom left: relative Mach number across the span. Bottom
+              right: mass flow per span station at exit; the stations sum to
+              0.1936 kg/s.
+            </figcaption>
+          </figure>
+          <table>
+            <tbody>
+              <tr><th scope="row">Converged mass flow, inlet &rarr; outlet</th><td>0.19343 &rarr; 0.19343 kg/s</td></tr>
+              <tr><th scope="row">Total-to-total pressure ratio</th><td>0.55278 (expansion about 1.81)</td></tr>
+              <tr><th scope="row">Static pressure ratio</th><td>0.59741</td></tr>
+              <tr><th scope="row">Total-to-total isentropic efficiency</th><td>87.25%</td></tr>
+              <tr><th scope="row">Total-to-total polytropic efficiency</th><td>86.36%</td></tr>
+              <tr><th scope="row">Total temperature, inlet &rarr; exit</th><td>873.00 &rarr; 764.49 K (drop 108.51 K)</td></tr>
+              <tr><th scope="row">Static temperature, inlet &rarr; exit</th><td>813.22 &rarr; 720.40 K (drop 92.82 K)</td></tr>
+              <tr><th scope="row">Static pressure, inlet &rarr; exit</th><td>246.60 &rarr; 147.32 kPa</td></tr>
+              <tr><th scope="row">Total pressure, inlet &rarr; exit</th><td>323.85 &rarr; 179.02 kPa</td></tr>
+              <tr><th scope="row">Density, inlet &rarr; exit</th><td>1.0554 &rarr; 0.68817 kg/m<sup>3</sup></td></tr>
+              <tr><th scope="row">Relative Mach number, inlet &rarr; exit</th><td>0.3987 &rarr; 0.3978</td></tr>
+              <tr><th scope="row">Absolute Mach number, inlet &rarr; exit</th><td>0.647 &rarr; 0.584</td></tr>
+              <tr><th scope="row">Absolute flow angle, inlet &rarr; exit</th><td>&minus;73.7&deg; &rarr; &minus;53.1&deg;</td></tr>
+              <tr><th scope="row">Relative flow angle, inlet &rarr; exit</th><td>62.7&deg; &rarr; 9.2&deg;</td></tr>
+              <tr><th scope="row">Shaft power</th><td>23.26 kW</td></tr>
+              <tr><th scope="row">Torque</th><td>&minus;1.3065 N&middot;m</td></tr>
+              <tr><th scope="row">Axial force (solver sign convention)</th><td>&minus;308.14 N</td></tr>
+            </tbody>
+          </table>
+          <p>
+            These values come from the solver's own post-processing at the
+            inlet and outlet stations: mass flow, total-to-total and static
+            pressure ratios, total-to-total isentropic and polytropic
+            efficiencies, shaft power, torque and axial force. Flow angles are
+            measured from the axial direction. The relative flow enters at
+            about 62.7&deg; and leaves at about 9.2&deg;, so the rotor turns
+            the relative flow toward the axial direction. The radial velocity
+            goes from &minus;101.8 to &minus;10.0 m/s and the axial velocity
+            from &minus;1.68 to 179.6 m/s, so most of the turning from radial
+            inflow to axial outflow happens inside the blade row. In the
+            solver's sign convention, the absolute tangential velocity is
+            &minus;347.9 m/s at inlet and &minus;239.1 m/s at exit, and the
+            relative tangential velocity falls from 197.4 to 29.0 m/s.
+          </p>
+          <p>
+            The mass-averaged static and total pressures, temperatures and
+            Mach numbers are quoted at the same inlet and outlet stations. The
+            shaft power is 23.26 kW at 169,997 rpm and &minus;1.3065 N&middot;m
+            of torque. The total-to-total isentropic efficiency of 87.25% is
+            computed from the total pressure and total temperature ratios
+            between the inlet and outlet stations.
+          </p>
+          <p>
+            The spanwise profiles show how the work varies across the passage.
+            At inlet the total pressure is almost constant across the span,
+            between 323.85 and 323.90 kPa, while the inlet relative Mach
+            number ranges from about 0.36 to 0.71. At exit the static pressure
+            rises from 111.6 kPa near the hub to 167.2 kPa near the shroud;
+            at 5%, 50% and 95% span it is 112.54, 140.02 and 166.22 kPa. The
+            mass-averaged exit total pressure is 179.0 kPa and peaks at
+            192.85 kPa near 67.1% span. The exit relative Mach number ranges
+            from about 0.18 to 0.75, and the mass flow per span station peaks
+            at 0.009114 kg/s near 79.4% span; the stations sum to
+            0.19355 kg/s. Near the hub the blade speed is low, while the
+            shroud carries the highest blade speed; the exit profiles reflect
+            that radial variation. These profile values are computed from the
+            field data, while the table values are the solver's own station
+            averages, so small rounding differences are possible.
+          </p>
+          <p>
+            The efficiency is for this isolated rotor wheel in a steady
+            calculation: 87.25% is the total-to-total isentropic efficiency
+            between the inlet and outlet stations, not a full-stage
+            efficiency. The nozzle row of a full stage is not in this run, and
+            its losses are not included.
+          </p>
+
+          <h2>What it means, and what it does not</h2>
+          <ul>
+            <li>The result is preliminary and not peer-reviewed.</li>
+            <li>It covers one rotor geometry and one operating point.</li>
+            <li>The run solves the 12-blade rotor wheel only. The nozzle row of a full stage is not part of this calculation.</li>
+            <li>It is a steady, pitchwise-periodic, full 3D RANS calculation with the Spalart&ndash;Allmaras model; unsteady rotor&ndash;stator interaction, rotor&ndash;stator matching and a full-stage efficiency are outside this note.</li>
+            <li>The relative Mach number stays below 1 in this run; the highest plotted value is about 0.80 in the meridional view.</li>
+            <li>There is no mesh study and no comparison with experiment yet. The grid has 910,184 nodes and 8 blocks, with 73 spanwise layers; a finer grid may change the values.</li>
+            <li>The run used 500 iterations. The residual fell by about 2.6 decades and the mass flow steadied, but this is not a formal convergence study.</li>
+            <li>The solver log has an initialization warning about not being able to respect the mass flow, and negative dummy-cell volume warnings in a block near the shroud at coarse multigrid levels. The run completed, and the final inlet and outlet mass flows agree.</li>
+            <li>The meridional plots are pitch-averaged and lightly smoothed. The contour plots are clipped: relative Mach number 0&ndash;0.80 and static pressure 110&ndash;255 kPa on the meridional cuts, static pressure 130&ndash;255 kPa and relative Mach number 0&ndash;0.70 on the blade-to-blade cuts, and static pressure 110&ndash;260 kPa in the animation. Extreme near-wall and leading-edge values are not shown in full.</li>
+            <li>The streamwise curves in the dashboard are binned and lightly smoothed, so they differ slightly from the station values in the table. The table values are the solver's station averages.</li>
+            <li>Values are read from the solver output files and the post-processed fields, so small rounding differences are possible.</li>
+          </ul>
+
+          <h2>Next step</h2>
+          <p>
+            Next I will add the nozzle row to make a full stage, repeat the
+            calculation on a finer grid, and check a second operating point
+            against design data and experiment. You can read my other CFD
+            notes in the meantime: the
+            <a href="blog-cfd-axial-fan.html">axial fan rotor</a>, the
+            <a href="blog-cfd-axial-compressor.html">axial compressor rotor</a>,
+            and the
+            <a href="blog-cfd-turbine.html">blade-to-blade axial turbine row</a>.
+          </p>
+
+          <p class="post__back"><a href="blog.html">&larr; Back to the blog</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Sk. Yasin Arafat</p>
+      <p class="site-footer__top"><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
