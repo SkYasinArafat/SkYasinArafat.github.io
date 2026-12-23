@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inside an axial fan rotor: a full 3D CFD run — Blog — Sk. Yasin Arafat</title>
-  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a full 3D CFD run of the axial fan example fan_axial_simple, with convergence history, flow fields and a spanwise animation.">
+  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a full 3D CFD run of a four-blade axial fan rotor, with convergence history, flow fields and a spanwise animation.">
   <meta name="author" content="Sk. Yasin Arafat">
   <meta name="theme-color" content="#f7f8fa">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Inside an axial fan rotor: a full 3D CFD run">
-  <meta property="og:description" content="Preliminary CFD note: convergence history, flow fields and a spanwise animation from a full 3D CFD run of the axial fan example fan_axial_simple.">
+  <meta property="og:description" content="Preliminary CFD note: convergence history, flow fields and a spanwise animation from a full 3D CFD run of a four-blade axial fan rotor.">
   <meta property="og:url" content="https://skyasinarafat.github.io/blog-cfd-axial-fan.html">
   <meta property="og:site_name" content="Sk. Yasin Arafat">
   <link rel="stylesheet" href="styles.css">
@@ -49,8 +49,8 @@
           </p>
           <h1 class="section__title" id="post-title">Inside an axial fan rotor: a full 3D CFD run</h1>
           <p class="post__lede">
-            I ran the example design <em>fan_axial_simple.DES</em> with the
-            built-in 3D flow solver. After 400 iterations the residual fell by
+            I ran a four-blade axial fan rotor with the built-in 3D flow
+            solver. After 400 iterations the residual fell by
             about four orders of magnitude. Below are the convergence history,
             the flow fields and an animated sweep through the blade span. The
             work is preliminary and not yet peer-reviewed.
@@ -62,7 +62,7 @@
             <figcaption>
               The rotor model from the case: four blades on the hub, with the
               hub nose in front. Rendered from the blade and hub geometry
-              stored in <em>fan_axial_simple.DES</em>.
+              in the CFD mesh.
             </figcaption>
           </figure>
           <figure>
@@ -92,8 +92,8 @@
             <img src="blog-cfd-fan-convergence.webp" alt="Two line plots against iteration number from 0 to 400. Top: RMS residual on a log scale, falling from 5.1×10 to the power of minus 3 to 4.6×10 to the power of minus 7, with one upward jump near iteration 20. Bottom: mass flow in kg/s, starting near 0.307, dipping to about 0.260 near iteration 120, and rising to settle at 0.274." width="1191" height="889" loading="lazy">
             <figcaption>
               Top: RMS residual on a log scale. Bottom: mass flow in kg/s.
-              Both curves come from the solver's <em>history.txt</em> file for
-              the 400-iteration run.
+              Both curves come from the solver's history file for the
+              400-iteration run.
             </figcaption>
           </figure>
           <p>
@@ -206,17 +206,17 @@
           <h2>What it means, and what it does not</h2>
           <ul>
             <li>The result is preliminary and not peer-reviewed.</li>
-            <li>It covers one example geometry and one operating point.</li>
+            <li>It covers one rotor geometry and one operating point.</li>
             <li>The fan is a low-speed machine: the relative Mach number stays below 0.07, and the total pressure rise is about 64 Pa.</li>
             <li>There is no mesh study and no comparison with experiment yet.</li>
             <li>The run used 400 iterations. The residual fell by about four decades, but this is not a formal convergence study.</li>
             <li>Values are read from the solver output files and plots, so small rounding differences are possible.</li>
-            <li>Other example designs set up for an external flow solver were not part of this note.</li>
+            <li>Cases set up for an external flow solver were not part of this note.</li>
           </ul>
 
           <h2>Next step</h2>
           <p>
-            Next I will run the same example on a finer grid, add a second
+            Next I will run the same rotor on a finer grid, add a second
             operating point, and compare the spanwise profiles with design data.
           </p>
 
