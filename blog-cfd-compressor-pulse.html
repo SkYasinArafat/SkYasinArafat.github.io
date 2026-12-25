@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>An exit pressure pulse on an axial compressor rotor: an unsteady CFD run — Blog — Sk. Yasin Arafat</title>
-  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a time-dependent single-passage simulation of a 14-blade axial compressor rotor with a smooth +5% exit static-pressure pulse over 2.4 ms, compared with the steady baseline.">
+  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a time-dependent single-passage simulation of a 14-blade axial compressor rotor with a smooth +5% exit static-pressure pulse over 2.4 ms, with flow animations of the turning rotor and a full parameter report.">
   <meta name="author" content="Sk. Yasin Arafat">
   <meta name="theme-color" content="#f7f8fa">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -151,6 +151,58 @@
             the rise.
           </p>
 
+          <!-- flow-anim-section -->
+          <h2>Flow while the rotor turns</h2>
+          <figure>
+            <img src="blog-cfd-compressor-flow-rotation.webp" alt="Animated blade-to-blade contour plot at 50 percent span in the stationary frame. Two panels show static pressure and relative Mach number across about two blade pitches, with white blades sweeping past as the rotor turns at 30,000 rpm. Rows of small dark dots travel through the passages along the computed flow." width="1173" height="736" loading="lazy">
+            <figcaption>
+              Blade-to-blade flow at 50% span, drawn in the stationary
+              frame. Left: static pressure, colour scale clipped to
+              75&ndash;115 kPa. Right: relative Mach number, scale 0.2&ndash;1.05.
+              The white blades move at rotor speed; the dark dots are
+              tracers carried by the saved velocity field. One loop is one
+              blade-passing period, 0.142857 ms, slowed for viewing.
+            </figcaption>
+          </figure>
+          <p>
+            The contour field is the rotor-frame mid-span solution at the end
+            of the 5.0 ms transient run, redrawn in the stationary frame: the
+            blade row and the contours turn together at 30,000 rpm, while the
+            dots follow streamlines computed from the saved axial and
+            relative tangential velocities. The dots are passive tracers, not
+            a second fluid, and this is not a moving-mesh calculation. One
+            loop is one blade passage: 360/14 = 25.714&deg; of rotor rotation,
+            or 0.142857 ms at 30,000 rpm (14 blades, 7000 blade passages per
+            second). The display slows this down so the motion is visible.
+          </p>
+          <p>
+            The traced paths from the inlet plane (z = &minus;11 mm) to the exit
+            plane (z = 44 mm) take 0.357&ndash;0.401 ms and turn through
+            55.2&ndash;56.1&deg; in the rotor frame. In the stationary frame
+            the particles move mostly in the axial direction with a growing
+            tangential component as the flow picks up swirl.
+          </p>
+
+          <h2>The pulse in motion</h2>
+          <figure>
+            <img src="blog-cfd-compressor-transient-response.webp" alt="Animated five-panel plot against time from 0 to 5 ms with a moving vertical cursor and live values. Top to bottom: imposed outlet pressure, inlet and outlet mass flow, total pressure ratio, rotor torque and isentropic efficiency. The pulse window from 0.8 to 3.2 ms is shaded." width="1219" height="1265" loading="lazy">
+            <figcaption>
+              The same 5.0 ms run as an animation: the cursor moves from 0 to
+              5 ms and the boxes show the value at the cursor. Top to bottom:
+              imposed exit pressure, inlet and outlet mass flow, total
+              pressure ratio, rotor torque and isentropic efficiency. Dashed
+              lines are the steady baseline; the shaded band is the
+              0.8&ndash;3.2 ms pulse window.
+            </figcaption>
+          </figure>
+          <p>
+            The imposed pressure peaks at 2.00 ms. Torque peaks slightly
+            earlier at 1.95 ms (+10.29%), the pressure ratio peaks at 2.03 ms
+            (+4.20%), and the inlet mass flow reaches its minimum later at
+            2.53 ms (&minus;7.73%). Efficiency first rises to 94.28% at 1.68 ms,
+            then falls to 91.14% at 2.98 ms.
+          </p>
+
           <h2>The numbers</h2>
           <table>
             <tbody>
@@ -175,6 +227,143 @@
             3.2 ms; the "after the pulse" mean covers 3.2 to 5.0 ms. The
             change is measured against the last row of the steady baseline
             run of the same case.
+          </p>
+
+          <!-- parameter-report-section -->
+          <h2>Full parameter report</h2>
+          <p>
+            All values below are read from the history file and station
+            output of the same 5.0 ms transient run, or computed directly
+            from them. The steady baseline is the last row of the matching
+            steady run. Shaft power is quoted as a magnitude; the solver
+            writes it with a negative sign for work input.
+          </p>
+
+          <h3>Rotor and flow kinematics</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">Rotor speed</th><td>30,000 rpm = 3141.593 rad/s; 14 blades</td></tr>
+              <tr><th scope="row">Blade-passing frequency</th><td>7000.0 Hz</td></tr>
+              <tr><th scope="row">Blade-passing period</th><td>0.142857 ms</td></tr>
+              <tr><th scope="row">Rotor revolution period</th><td>2.000 ms</td></tr>
+              <tr><th scope="row">Run length</th><td>5.0 ms = 2.5 rotor revolutions</td></tr>
+              <tr><th scope="row">Mid-span radius</th><td>77.394 mm</td></tr>
+              <tr><th scope="row">Blade speed at mid-span</th><td>243.14 m/s</td></tr>
+              <tr><th scope="row">Tracer travel time, z = &minus;11 to 44 mm</th><td>0.357&ndash;0.401 ms</td></tr>
+              <tr><th scope="row">Tracer rotor-frame angle change over that path</th><td>-56.1&deg; to -55.2&deg;</td></tr>
+              <tr><th scope="row">Time integration</th><td>200 steps &times; 25 &micro;s = 5.0 ms; 8 inner iterations per step (1600 recorded)</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Steady baseline vs transient end state (5.0 ms): inlet station</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">Parameter</th><th scope="col">Unit</th><th scope="col">Steady baseline</th><th scope="col">Transient end (5.0 ms)</th></tr>
+              <tr><th scope="row">Inlet static pressure</th><td>kPa</td><td>89.404</td><td>89.418</td></tr>
+              <tr><th scope="row">Inlet total pressure</th><td>kPa</td><td>101.353</td><td>101.353</td></tr>
+              <tr><th scope="row">Inlet static temperature</th><td>K</td><td>277.97</td><td>277.99</td></tr>
+              <tr><th scope="row">Inlet total temperature</th><td>K</td><td>288.17</td><td>288.17</td></tr>
+              <tr><th scope="row">Inlet axial velocity</th><td>m/s</td><td>142.95</td><td>142.86</td></tr>
+              <tr><th scope="row">Inlet absolute tangential velocity</th><td>m/s</td><td>0.000</td><td>0.000</td></tr>
+              <tr><th scope="row">Inlet absolute velocity</th><td>m/s</td><td>142.95</td><td>142.86</td></tr>
+              <tr><th scope="row">Inlet relative tangential velocity</th><td>m/s</td><td>253.965</td><td>253.966</td></tr>
+              <tr><th scope="row">Inlet relative velocity</th><td>m/s</td><td>292.40</td><td>292.36</td></tr>
+              <tr><th scope="row">Inlet meridional flow angle</th><td>&deg;</td><td>0.000</td><td>0.000</td></tr>
+              <tr><th scope="row">Inlet absolute Mach number</th><td>&ndash;</td><td>0.42780</td><td>0.42753</td></tr>
+              <tr><th scope="row">Inlet relative Mach number</th><td>&ndash;</td><td>0.87507</td><td>0.87493</td></tr>
+              <tr><th scope="row">Inlet absolute flow angle</th><td>&deg;</td><td>0.000</td><td>0.000</td></tr>
+              <tr><th scope="row">Inlet relative flow angle</th><td>&deg;</td><td>60.626</td><td>60.641</td></tr>
+              <tr><th scope="row">Inlet mass flow</th><td>kg/s</td><td>4.3230</td><td>4.3208</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Outlet station</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">Parameter</th><th scope="col">Unit</th><th scope="col">Steady baseline</th><th scope="col">Transient end (5.0 ms)</th></tr>
+              <tr><th scope="row">Outlet static pressure</th><td>kPa</td><td>111.041</td><td>111.038</td></tr>
+              <tr><th scope="row">Outlet total pressure</th><td>kPa</td><td>130.284</td><td>130.279</td></tr>
+              <tr><th scope="row">Outlet static temperature</th><td>K</td><td>297.24</td><td>297.23</td></tr>
+              <tr><th scope="row">Outlet total temperature</th><td>K</td><td>311.02</td><td>311.01</td></tr>
+              <tr><th scope="row">Outlet axial velocity</th><td>m/s</td><td>138.28</td><td>138.23</td></tr>
+              <tr><th scope="row">Outlet absolute tangential velocity</th><td>m/s</td><td>-90.641</td><td>-90.699</td></tr>
+              <tr><th scope="row">Outlet absolute velocity</th><td>m/s</td><td>166.37</td><td>166.35</td></tr>
+              <tr><th scope="row">Outlet relative tangential velocity</th><td>m/s</td><td>165.076</td><td>165.034</td></tr>
+              <tr><th scope="row">Outlet relative velocity</th><td>m/s</td><td>217.74</td><td>217.68</td></tr>
+              <tr><th scope="row">Outlet meridional flow angle</th><td>&deg;</td><td>-0.479</td><td>-0.469</td></tr>
+              <tr><th scope="row">Outlet absolute Mach number</th><td>&ndash;</td><td>0.48152</td><td>0.48148</td></tr>
+              <tr><th scope="row">Outlet relative Mach number</th><td>&ndash;</td><td>0.63020</td><td>0.63002</td></tr>
+              <tr><th scope="row">Outlet absolute flow angle</th><td>&deg;</td><td>-33.243</td><td>-33.270</td></tr>
+              <tr><th scope="row">Outlet relative flow angle</th><td>&deg;</td><td>50.046</td><td>50.050</td></tr>
+              <tr><th scope="row">Outlet mass flow</th><td>kg/s</td><td>4.3229</td><td>4.3213</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Overall performance</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">Parameter</th><th scope="col">Unit</th><th scope="col">Steady baseline</th><th scope="col">Transient end (5.0 ms)</th></tr>
+              <tr><th scope="row">Static pressure ratio</th><td>&ndash;</td><td>1.24202</td><td>1.24179</td></tr>
+              <tr><th scope="row">Total pressure ratio</th><td>&ndash;</td><td>1.28545</td><td>1.28540</td></tr>
+              <tr><th scope="row">Static temperature ratio</th><td>&ndash;</td><td>1.06930</td><td>1.06922</td></tr>
+              <tr><th scope="row">Total temperature ratio</th><td>&ndash;</td><td>1.07931</td><td>1.07927</td></tr>
+              <tr><th scope="row">Total-to-total isentropic efficiency</th><td>%</td><td>93.667</td><td>93.694</td></tr>
+              <tr><th scope="row">Rotor torque</th><td>N m</td><td>31.5971</td><td>31.5924</td></tr>
+              <tr><th scope="row">Shaft power magnitude</th><td>kW</td><td>99.265</td><td>99.251</td></tr>
+              <tr><th scope="row">Axial thrust</th><td>N</td><td>-415.709</td><td>-415.777</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Extremes during the 5.0 ms run</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">Quantity</th><th scope="col">Steady baseline</th><th scope="col">Minimum (time)</th><th scope="col">Maximum (time)</th><th scope="col">Min vs baseline</th><th scope="col">Max vs baseline</th></tr>
+              <tr><th scope="row">Inlet mass flow (kg/s)</th><td>4.3230</td><td>3.9886 (2.525 ms)</td><td>4.3241 (1.025 ms)</td><td>-7.73%</td><td>+0.03%</td></tr>
+              <tr><th scope="row">Outlet mass flow (kg/s)</th><td>4.3229</td><td>4.0278 (2.425 ms)</td><td>4.3240 (0.800 ms)</td><td>-6.82%</td><td>+0.03%</td></tr>
+              <tr><th scope="row">Total pressure ratio</th><td>1.28545</td><td>1.28490 (3.275 ms)</td><td>1.33943 (2.025 ms)</td><td>-0.04%</td><td>+4.20%</td></tr>
+              <tr><th scope="row">Rotor torque (N&middot;m)</th><td>31.5970</td><td>31.3216 (3.175 ms)</td><td>34.8485 (1.950 ms)</td><td>-0.87%</td><td>+10.29%</td></tr>
+              <tr><th scope="row">Isentropic efficiency (%)</th><td>93.666</td><td>91.141 (2.975 ms)</td><td>94.285 (1.675 ms)</td><td>-2.70%</td><td>+0.66%</td></tr>
+              <tr><th scope="row">Shaft power from torque (kW)</th><td>99.265</td><td>98.400 (3.175 ms)</td><td>109.480 (1.950 ms)</td><td>&ndash;</td><td>&ndash;</td></tr>
+              <tr><th scope="row">Axial thrust (N)</th><td>-415.709</td><td>-489.426 (2.050 ms)</td><td>-415.676 (0.800 ms)</td><td>&ndash;</td><td>&ndash;</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Axial-thrust magnitude peaks at 489.426 N (+17.73% against the
+            steady magnitude of 415.709 N). Shaft-power magnitude peaks at
+            109.480 kW (+10.29% against steady). Axial thrust keeps the
+            solver sign convention (negative in the upstream direction).
+          </p>
+
+          <h3>Pulse-window and post-pulse means</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">Quantity</th><th scope="col">Pulse window (0.8&ndash;3.2 ms) mean</th><th scope="col">Change vs steady</th><th scope="col">Post window (3.2&ndash;5.0 ms) mean</th><th scope="col">Change vs steady</th></tr>
+              <tr><th scope="row">Inlet mass flow (kg/s)</th><td>4.1572</td><td>-3.834%</td><td>4.2838</td><td>-0.905%</td></tr>
+              <tr><th scope="row">Outlet mass flow (kg/s)</th><td>4.1541</td><td>-3.904%</td><td>4.2879</td><td>-0.808%</td></tr>
+              <tr><th scope="row">Total pressure ratio</th><td>1.31213</td><td>+2.076%</td><td>1.28529</td><td>-0.013%</td></tr>
+              <tr><th scope="row">Rotor torque (N&middot;m)</th><td>33.1060</td><td>+4.776%</td><td>31.5357</td><td>-0.194%</td></tr>
+              <tr><th scope="row">Isentropic efficiency (%)</th><td>93.121</td><td>-0.582%</td><td>93.096</td><td>-0.608%</td></tr>
+            </tbody>
+          </table>
+
+          <h3>End state at 5.0 ms</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">Mass flow</th><td>4.3208 kg/s inlet &rarr; 4.3213 kg/s outlet</td></tr>
+              <tr><th scope="row">Total pressure ratio</th><td>1.28540</td></tr>
+              <tr><th scope="row">Total-to-total isentropic efficiency</th><td>93.694%</td></tr>
+              <tr><th scope="row">Rotor torque</th><td>31.5924 N&middot;m</td></tr>
+              <tr><th scope="row">Shaft power magnitude</th><td>99.251 kW</td></tr>
+              <tr><th scope="row">Axial thrust</th><td>&minus;415.777 N</td></tr>
+            </tbody>
+          </table>
+          <p>
+            These tables use the same single-passage model as the rest of the
+            post: rotor row only with pitchwise periodicity, no stationary row,
+            time-dependent RANS with Spalart&ndash;Allmaras, semi-perfect gas,
+            prescribed exit pressure, rotor in its rotating frame. The flow
+            animation is a post-processing view of the saved field, not an
+            extra simulation. The work is preliminary and not peer-reviewed.
           </p>
 
           <h2>What it means, and what it does not</h2>
