@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An exit pressure pulse on an axial compressor rotor: an unsteady CFD run — Blog — Sk. Yasin Arafat</title>
+  <meta name="description" content="Preliminary CFD note by Sk. Yasin Arafat: a time-dependent single-passage simulation of a 14-blade axial compressor rotor with a smooth +5% exit static-pressure pulse over 2.4 ms, compared with the steady baseline.">
+  <meta name="author" content="Sk. Yasin Arafat">
+  <meta name="theme-color" content="#f7f8fa">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://skyasinarafat.github.io/blog-cfd-compressor-pulse.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="An exit pressure pulse on an axial compressor rotor: an unsteady CFD run">
+  <meta property="og:description" content="Preliminary CFD note: a smooth +5% exit static-pressure pulse over 2.4 ms on a 14-blade compressor rotor, with the time response of mass flow, pressure ratio, torque and efficiency.">
+  <meta property="og:url" content="https://skyasinarafat.github.io/blog-cfd-compressor-pulse.html">
+  <meta property="og:site_name" content="Sk. Yasin Arafat">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__name" href="index.html">Sk. Yasin Arafat</a>
+      <ul class="nav__list">
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="research.html">Research</a></li>
+        <li><a class="nav__link" href="blog.html" aria-current="page">Blog</a></li>
+        <li><a class="nav__link" href="education.html">Education</a></li>
+        <li><a class="nav__link" href="courses.html">Courses</a></li>
+        <li><a class="nav__link" href="experience.html">Experience</a></li>
+        <li><a class="nav__link" href="profiles.html">Profiles</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section page-section" aria-labelledby="post-title">
+      <div class="wrap">
+        <article class="post">
+          <p class="post__meta">
+            <span>December 2026 &middot; CFD note</span>
+            <span class="post__status">Preliminary &middot; not peer-reviewed</span>
+          </p>
+          <h1 class="section__title" id="post-title">An exit pressure pulse on an axial compressor rotor: an unsteady CFD run</h1>
+          <p class="post__lede">
+            What happens to the 14-blade compressor rotor from my
+            <a href="blog-cfd-axial-compressor.html">steady note</a> when the
+            exit pressure rises by 5% and falls back over 2.4 ms? I ran the
+            same single-passage model in time-dependent mode, starting from
+            the steady solution, and imposed a smooth pressure pulse at the
+            exit. During the pulse the mass flow fell by 3.8% on average,
+            the torque rose by 4.8%, the pressure ratio rose by 2.1%, and the
+            isentropic efficiency fell by 0.6%. Below are the imposed
+            pressure, the time histories and the numbers. The work is
+            preliminary and not yet peer-reviewed.
+          </p>
+
+          <h2>The case</h2>
+          <table>
+            <tbody>
+              <tr><th scope="row">Machine</th><td>One axial compressor rotor row, 14 blades (same geometry and mesh as the steady note)</td></tr>
+              <tr><th scope="row">Solver mode</th><td>Full 3D, single blade passage with pitchwise periodicity, time-dependent RANS</td></tr>
+              <tr><th scope="row">Turbulence model</th><td>Spalart&ndash;Allmaras (one equation)</td></tr>
+              <tr><th scope="row">Fluid</th><td>Air (semi-perfect gas)</td></tr>
+              <tr><th scope="row">Grid</th><td>833,349 nodes, 9 structured blocks, 73 spanwise layers</td></tr>
+              <tr><th scope="row">Time step</th><td>25 &micro;s; 200 physical steps = 5.0 ms in total; 8 inner iterations per step</td></tr>
+              <tr><th scope="row">Start</th><td>Steady solution of the same case (radial-equilibrium exit, 409 iterations)</td></tr>
+              <tr><th scope="row">Inlet</th><td>Total pressure 101.353 kPa at total temperature 288.17 K, axial flow, held fixed in time</td></tr>
+              <tr><th scope="row">Exit</th><td>Imposed static pressure: the steady radial exit profile (106.0 kPa at the hub to 113.7 kPa at the shroud, mean 111.0 kPa) multiplied by a time factor</td></tr>
+              <tr><th scope="row">Pulse</th><td>Factor 1.00 &rarr; 1.05 &rarr; 1.00 over 2.4 ms (0.8 ms before, 1.8 ms after), smooth with zero slope at both ends; the mean of the imposed profile rises to about 116.5 kPa at the peak</td></tr>
+              <tr><th scope="row">Run time</th><td>About 35 minutes on 9 processes</td></tr>
+            </tbody>
+          </table>
+          <p>
+            This is the same model as the steady note: one blade passage with
+            periodic boundaries in the pitchwise direction, the rotor solved
+            in its rotating frame, and no stationary row. The exit boundary
+            keeps the radial shape of the steady exit static pressure and
+            scales it in time by a smooth pulse. The pulse is a round hump,
+            like a sine squared, with zero slope at its start and end.
+          </p>
+          <p>
+            Because the whole radial profile is scaled by the same time
+            factor, the imposed pressure stays about 7.7 kPa higher at the
+            shroud than at the hub at the baseline, and both points rise
+            together as the factor grows. The mean imposed pressure rises by
+            5% at the peak. The inlet total pressure and total temperature do
+            not change with time.
+          </p>
+
+          <h2>What the pulse does</h2>
+          <figure>
+            <img src="blog-cfd-compressor-pulse-history.webp" alt="Four stacked plots against time from 0 to 5 ms, with the pulse window 0.8 to 3.2 ms shaded. Top: imposed outlet mean static pressure, 111.0 kPa flat, rising smoothly to 116.5 kPa near 2 ms and back. Second: inlet and outlet mass flow in kg/s, falling from 4.32 kg/s to about 3.99 and 4.03 kg/s and recovering to about 4.32 kg/s. Third: total pressure ratio, rising from 1.285 to 1.340 and returning. Bottom: rotor torque, rising from 31.6 to 34.8 N m, dipping slightly to 31.3 N m just after the pulse, and settling near 31.6 N m." width="1725" height="1530" loading="lazy">
+            <figcaption>
+              Time histories from the 200-step unsteady run. The shaded band
+              marks the 0.8&ndash;3.2 ms window in which the exit pressure
+              factor changes. Top: mean imposed exit static pressure (radial
+              profile multiplied by the time factor). Below: inlet and outlet
+              mass flow, absolute total pressure ratio, and rotor torque. The
+              dashed lines are the steady baseline of the same case.
+            </figcaption>
+          </figure>
+          <p>
+            At first the pressure rise in the exit pushes back on the flow:
+            the mass flow falls, the pressure ratio rises, and the rotor
+            torque rises. The torque peaks at 34.85 N&middot;m at 1.95 ms,
+            about 10.3% above the steady value. The pressure ratio peaks at
+            1.3394 at 2.03 ms, about 4.2% above steady. The mass flow
+            reaches its lowest value at 2.53 ms, 3.99 kg/s at inlet and
+            4.03 kg/s at outlet, about 7.7% and 6.8% below steady. The
+            pressure peak comes at 2.0 ms, where the imposed pulse reaches
+            its top, while the flow keeps falling until 2.4&ndash;2.5 ms,
+            when the pulse is already going down. That delay is the time the
+            passage needs to feel the exit change.
+          </p>
+          <p>
+            The efficiency tells a different story from the torque. It rises
+            a little at the start of the pulse, to 94.28% at 1.68 ms, and
+            then falls to 91.14% at 2.98 ms, as the passage works away from
+            its design point. As the pulse ends, the torque dips below the
+            steady value to 31.32 N&middot;m at 3.18 ms, then recovers. The
+            mass flow recovers more slowly: at the end of the run, 5.0 ms,
+            it is still 0.05% below the steady value.
+          </p>
+
+          <h2>Change against the steady baseline</h2>
+          <figure>
+            <img src="blog-cfd-compressor-pulse-change.webp" alt="Three stacked plots against time from 0 to 5 ms, with the pulse window shaded. Top: inlet mass flow change in percent, falling to minus 7.7% near 2.5 ms and recovering to about minus 0.1%. Middle: pressure-ratio change in percent, rising to plus 4.2% near 2 ms and back to zero. Bottom: torque change in percent, rising to plus 10.3% near 1.95 ms, dipping to about minus 0.9% just after 3 ms, and returning to zero." width="1725" height="1200" loading="lazy">
+            <figcaption>
+              The same run, shown as a change in percent against the steady
+              baseline: inlet mass flow, total pressure ratio and rotor
+              torque. The shaded band is the 0.8&ndash;3.2 ms pulse window.
+            </figcaption>
+          </figure>
+          <p>
+            For 0.8 ms before the pulse, all values match the steady
+            baseline to better than 0.01% in mass flow and pressure ratio,
+            and 0.006% in torque. That shows the unsteady case starts
+            consistently from the steady solution. During the 2.4 ms pulse
+            window, the average change is &minus;3.83% in inlet mass flow,
+            +2.08% in pressure ratio, +4.78% in torque and &minus;0.58% in
+            efficiency. In the 1.8 ms after the pulse, the torque is back to
+            within 0.2% of steady, but the mass flow is still 0.9% low on
+            average and the efficiency 0.6% low. The recovery is slower than
+            the rise.
+          </p>
+
+          <h2>The numbers</h2>
+          <table>
+            <tbody>
+              <tr><th scope="row">Steady baseline, mass flow, inlet &rarr; outlet</th><td>4.3230 &rarr; 4.3229 kg/s</td></tr>
+              <tr><th scope="row">Steady baseline, total pressure ratio</th><td>1.2854</td></tr>
+              <tr><th scope="row">Steady baseline, total-to-total isentropic efficiency</th><td>93.67%</td></tr>
+              <tr><th scope="row">Steady baseline, rotor torque</th><td>31.597 N&middot;m</td></tr>
+              <tr><th scope="row">Imposed exit mean static pressure</th><td>111.00 kPa, rising to about 116.55 kPa at the peak (+5.0%) and back over 2.4 ms</td></tr>
+              <tr><th scope="row">Mass flow, pulse-window mean change</th><td>&minus;3.83% inlet (&minus;3.90% outlet); lowest 3.989 kg/s inlet at 2.53 ms (&minus;7.73%)</td></tr>
+              <tr><th scope="row">Total pressure ratio, pulse-window mean change</th><td>+2.08%; peak 1.3394 at 2.03 ms (+4.20%)</td></tr>
+              <tr><th scope="row">Rotor torque, pulse-window mean change</th><td>+4.78%; peak 34.85 N&middot;m at 1.95 ms (+10.29%); lowest 31.32 N&middot;m at 3.18 ms (&minus;0.87%)</td></tr>
+              <tr><th scope="row">Efficiency, pulse-window mean change</th><td>&minus;0.58%; lowest 91.14% at 2.98 ms (&minus;2.70%)</td></tr>
+              <tr><th scope="row">Mean change over the whole 5.0 ms</th><td>mass flow &minus;2.18%; pressure ratio +1.00%; torque +2.23%; efficiency &minus;0.49%</td></tr>
+              <tr><th scope="row">After the pulse (3.2&ndash;5.0 ms), mean change</th><td>mass flow &minus;0.91%; pressure ratio &minus;0.01%; torque &minus;0.19%; efficiency &minus;0.61%</td></tr>
+              <tr><th scope="row">End state at 5.0 ms</th><td>mass flow 4.3208 &rarr; 4.3213 kg/s; pressure ratio 1.2854; torque 31.59 N&middot;m; efficiency 93.69%</td></tr>
+              <tr><th scope="row">Run</th><td>200 steps &times; 25 &micro;s; 8 inner iterations per step; 1600 recorded inner iterations</td></tr>
+            </tbody>
+          </table>
+          <p>
+            The numbers in the table come from the solver's own history
+            output. The "pulse-window mean" is the time average from 0.8 to
+            3.2 ms; the "after the pulse" mean covers 3.2 to 5.0 ms. The
+            change is measured against the last row of the steady baseline
+            run of the same case.
+          </p>
+
+          <h2>What it means, and what it does not</h2>
+          <ul>
+            <li>The result is preliminary and not peer-reviewed.</li>
+            <li>It covers one rotor geometry, one operating point and one pulse shape (+5%, 2.4 ms). A different rate or size of pulse may give different responses.</li>
+            <li>The run solves one blade passage with pitchwise periodicity. It cannot capture rotating stall, surge, circumferential waves or any pattern that needs more than one passage.</li>
+            <li>The stationary row is not in the model, so rotor&ndash;stator interaction is not included.</li>
+            <li>It is a time-dependent RANS calculation with the Spalart&ndash;Allmaras model; large-scale unsteady eddies are averaged out.</li>
+            <li>The exit pressure pulse is prescribed. The radial shape is the steady exit profile and the time factor scales the whole profile by up to 5%; the solver does not compute the exit profile from a downstream model.</li>
+            <li>The time step is 25 &micro;s with 8 inner iterations per step, and the residuals stay bounded. No time-step or inner-iteration study was done.</li>
+            <li>The run lasts 5.0 ms, which is about 2.5 rotor revolutions at 30,000 rpm. After the pulse the mass flow and efficiency are still a little below steady, so the settling is not complete.</li>
+            <li>There is no mesh study and no comparison with experiment. The grid is the same 833,349-node grid as the steady note.</li>
+            <li>Values are read from the solver history file, so small rounding differences are possible.</li>
+          </ul>
+
+          <h2>Next step</h2>
+          <p>
+            Next I will add the stationary row to the unsteady model, try
+            higher and lower pulse rates, and check how the answer changes
+            with time step and mesh.
+          </p>
+
+          <p class="post__back"><a href="blog.html">&larr; Back to the blog</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Sk. Yasin Arafat</p>
+      <p class="site-footer__top"><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
