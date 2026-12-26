@@ -183,6 +183,33 @@
             tangential component as the flow picks up swirl.
           </p>
 
+          <h2>Flow across the five-millisecond pulse</h2>
+          <figure>
+            <img src="blog-cfd-compressor-flow-time-planes.webp" alt="Animated blade-to-blade contour plot at 50 percent span during the 5 ms transient pulse. Two panels show static pressure and relative Mach number with the blade row turning at 30,000 rpm. The fields change as the imposed exit pressure pulse rises and falls; a timeline below shows the current time and 14 saved time planes." width="1092" height="724" loading="lazy">
+            <figcaption>
+              The follow-up flow animation uses 14 real time planes from the
+              same 5.0 ms transient case (0, 0.4, 0.8, ..., 4.8 and 5.0 ms),
+              not only the end state. The rotor-frame mid-span field is
+              linearly interpolated between the saved planes and drawn in the
+              stationary frame with the blade row turning at 30,000 rpm. One
+              loop is 5.0 ms, shown slowed. Colour scales are clipped as in
+              the end-state animation: static pressure 75&ndash;115 kPa (left)
+              and relative Mach number 0.45&ndash;1.05 (right). The timeline
+              marks the saved planes and the imposed exit pressure.
+            </figcaption>
+          </figure>
+          <p>
+            During the pulse the pressure contours shift and the relative
+            Mach number in the passage falls as the flow slows. Over the
+            mid-span fluid cells, the mean static pressure rises from 98.42
+            to 102.22 kPa at 2.0 ms, and the mean relative Mach number falls
+            from 0.737 to 0.692 at 2.4 ms. The peak local relative Mach
+            number rises from 1.26 to 1.74. By 5.0 ms both fields are close
+            to their starting values. These values come from the extracted
+            time planes and use the same single-passage model as the rest of
+            the post.
+          </p>
+
           <h2>The pulse in motion</h2>
           <figure>
             <img src="blog-cfd-compressor-transient-response.webp" alt="Animated five-panel plot against time from 0 to 5 ms with a moving vertical cursor and live values. Top to bottom: imposed outlet pressure, inlet and outlet mass flow, total pressure ratio, rotor torque and isentropic efficiency. The pulse window from 0.8 to 3.2 ms is shaded." width="1219" height="1265" loading="lazy">
